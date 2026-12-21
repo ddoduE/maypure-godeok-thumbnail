@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>메이퓨어의원 고덕점 · 블로그 썸네일 자동생성기</title>
+<style>
+  @font-face {
+    font-family: 'Cormorant';
+    src: url('./fonts/CormorantGaramond-VariableFont_wght.ttf') format('truetype'), local('Cormorant Garamond');
+    font-weight: 400 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'WantedSansStudio';
+    src: url('./fonts/WantedSans-Regular.ttf') format('truetype'), local('Wanted Sans Regular');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'WantedSansStudio';
+    src: url('./fonts/WantedSans-Medium.ttf') format('truetype'), local('Wanted Sans Medium');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'WantedSansStudio';
+    src: url('./fonts/WantedSans-Bold.ttf') format('truetype'), local('Wanted Sans Bold');
+    font-weight: 700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'WantedSansStudio', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    letter-spacing: -0.02em;
+    background: #F8F4EF;
+    color: #241F1C;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #EBE2D8;
+    padding: 15px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .header-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #FF6E0E;
+    background: #FFF3E8;
+    border: 1px solid #FFD8B5;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .header-sub {
+    font-size: 12.5px;
+    color: #8A7D73;
+  }
+
+  .workspace {
+    flex: 1;
+    max-width: 1220px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: #FFFFFF;
+    border: 1px solid #EAE1D7;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(36, 26, 18, 0.04);
+  }
+
+  .section-divider {
+    height: 1px;
+    background: #F1E9E0;
+    margin: 2px 0;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5F534A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hint {
+    font-weight: 400;
+    color: #9A8D83;
+    font-size: 11.5px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .mode-btn {
+    border: 1.5px solid #E8DFD5;
+    background: #FAF7F4;
+    border-radius: 12px;
+    padding: 10px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5C5149;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+
+  .mode-btn:hover { border-color: #FFB47A; }
+
+  .mode-btn.active {
+    background: #FFF4EA;
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1.5px solid #E6DDD3;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: #241F1C;
+    background: #FCFBF9;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: #FF6E0E;
+    background: #FFFFFF;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 78px;
+    line-height: 1.45;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .preset-chip {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #E8DFD5;
+    background: #FFFFFF;
+    color: #6B5F57;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .preset-chip:hover {
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+    background: #FFF8F2;
+  }
+
+  .photo-dropzone {
+    border: 1.5px dashed #DECFC1;
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    background: #FCF9F6;
+    cursor: pointer;
+    font-size: 13px;
+    color: #6F6258;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .photo-dropzone:hover, .photo-dropzone.dragover {
+    border-color: #FF6E0E;
+    background: #FFF5EC;
+    color: #FF6E0E;
+  }
+
+  .photo-dropzone small {
+    font-size: 11.5px;
+    color: #9A8D83;
+  }
+
+  .photo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .clear-photo-btn {
+    border: 1px solid #E6DDD3;
+    background: #FFFFFF;
+    color: #7D7066;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .clear-photo-btn:hover {
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+  }
+
+  .sliders-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+  }
+
+  .slider-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .slider-item label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6B5F57;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #FF6E0E;
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .download-btn {
+    height: 50px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FF7D1F 0%, #FF6E0E 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 110, 14, 0.24);
+    transition: transform 0.12s ease;
+    padding: 0 18px;
+  }
+
+  .download-btn:hover { transform: translateY(-1px); }
+  .download-btn:active { transform: translateY(0); }
+
+  .copy-btn {
+    height: 50px;
+    border: 1.5px solid #E6DDD3;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #3A312C;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 16px;
+    transition: all 0.12s ease;
+  }
+
+  .copy-btn:hover {
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+  }
+
+  /* Preview Stage */
+  .preview-stage {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .canvas-frame {
+    width: 580px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 22px 58px rgba(36, 26, 18, 0.10);
+    background: #FFF8F1;
+    position: relative;
+  }
+
+  .canvas-frame.dragover {
+    outline: 3px dashed #FF6E0E;
+    outline-offset: 6px;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .preview-meta {
+    font-size: 12.5px;
+    color: #8A7D73;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #241F1C;
+    color: #FFFFFF;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <span class="header-title">메이퓨어의원 고덕점 · 블로그 썸네일 자동생성기</span>
+      <span class="header-badge">오렌지 오라 통일 컨셉 · 1080×1080</span>
+    </div>
+    <span class="header-sub">Wanted Sans (-3%) · 공식 maypure+ 고덕점 로고 자동 적용</span>
+  </header>
+
+  <main class="workspace">
+    <!-- Controls -->
+    <section class="panel">
+      <div class="field">
+        <label>레이아웃 배치</label>
+        <div class="mode-grid">
+          <button class="mode-btn active" data-layout="bottom">사진 + 하단 텍스트 (추천)</button>
+          <button class="mode-btn" data-layout="center">텍스트 중앙 배치</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>빠른 예시 불러오기</label>
+        <div class="presets">
+          <button class="preset-chip" data-preset="skintag">쥐젖·피부병변</button>
+          <button class="preset-chip" data-preset="eyewrinkle">눈가 잔주름</button>
+          <button class="preset-chip" data-preset="hydration">속건조·장벽</button>
+          <button class="preset-chip" data-preset="event">이달의 혜택</button>
+          <button class="preset-chip" data-preset="notice">휴진·공지</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="photo-actions">
+          <label style="margin:0;">카드 안 사진 넣기 <span class="hint" style="margin-left:6px;">드래그 · 클릭 · Cmd+V 붙여넣기</span></label>
+          <button type="button" class="clear-photo-btn" id="clearPhotoBtn" style="display:none;">사진 제거</button>
+        </div>
+        <label class="photo-dropzone" id="dropzone">
+          <input type="file" id="photoInput" accept="image/*" style="display: none;" />
+          <strong id="photoName">클릭하거나 사진을 여기로 끌어다 놓으세요</strong>
+          <small>사진 없이도 깔끔한 화이트 카드로 바로 저장됩니다</small>
+        </label>
+      </div>
+
+      <div class="sliders-grid" id="photoSliders" style="opacity:0.45; pointer-events:none;">
+        <div class="slider-item">
+          <label>사진 상하 위치 <span class="hint" id="posYLabel">20%</span></label>
+          <input type="range" id="photoPosY" min="0" max="100" value="20" />
+        </div>
+        <div class="slider-item">
+          <label>사진 확대 <span class="hint" id="zoomLabel">100%</span></label>
+          <input type="range" id="photoZoom" min="100" max="170" value="100" />
+        </div>
+        <div class="slider-item" style="grid-column: 1 / -1;">
+          <label>하단 흰색 페이드 높이 <span class="hint" id="fadeLabel">50%</span></label>
+          <input type="range" id="fadeHeight" min="30" max="80" value="50" />
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="field">
+        <label>상단 영문 카테고리 <span class="hint">비우면 숨김</span></label>
+        <input type="text" id="eyebrow" value="ANTI-AGING" placeholder="예: SKIN LESION, ANTI-AGING, SKIN BARRIER" />
+      </div>
+
+      <div class="field">
+        <label>메인 제목 <span class="hint">*단어* 로 감싸면 주황색 강조</span></label>
+        <textarea id="title">*눈가 잔주름*이
+눈에 띄는 이유</textarea>
+      </div>
+
+      <div class="field">
+        <label>하단 부제 / 요약 <span class="hint">비우면 숨김</span></label>
+        <input type="text" id="subtitle" value="원인별 맞춤 눈가 관리 방법" placeholder="예: 피부 연성섬유종 특징과 관리 가이드" />
+      </div>
+
+      <div class="slider-item">
+        <label>제목 글자 크기 <span class="hint" id="sizeLabel">68px</span></label>
+        <input type="range" id="fontSize" min="50" max="86" value="68" />
+      </div>
+
+      <div class="btn-row">
+        <button class="download-btn" id="downloadBtn">고해상도 PNG 저장 (1080×1080)</button>
+        <button class="copy-btn" id="copyBtn" title="이미지를 클립보드에 복사해 블로그에 바로 붙여넣기">복사</button>
+      </div>
+    </section>
+
+    <!-- Live Canvas Preview -->
+    <section class="preview-stage">
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="canvas" width="1080" height="1080"></canvas>
+      </div>
+      <div class="preview-meta">
+        실시간 미리보기 · 사진을 캔버스 위로 바로 드래그하거나 <strong>Cmd+V</strong>로 붙여넣을 수 있습니다
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">저장되었습니다</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Official Maypure SVG Logo (exact 30-path vector from maypureclinic.com/godeok)
+  const OFFICIAL_LOGO_SVG = `<svg width="136" height="26" viewBox="0 0 136 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M67.249 22.2344H67.9759C68.8482 22.2344 69.312 22.7341 69.312 23.7193C69.312 24.7046 68.7513 25.1972 67.9759 25.1972H67.249V22.2344ZM67.7544 24.7759H67.9275C68.5021 24.7759 68.7651 24.3619 68.7651 23.7122C68.7651 23.0625 68.5021 22.6485 67.9275 22.6485H67.7544V24.7759Z" fill="#6B5E54"/><path d="M69.9072 22.2344H71.3749V22.6699H70.4195V23.4623H71.3264V23.8978H70.4195V24.7688H71.4164V25.2043H69.9072V22.2415V22.2344Z" fill="#6B5E54"/><path d="M72.0049 22.2344H72.8772C73.3756 22.2344 73.7079 22.47 73.7079 23.0197C73.7079 23.4052 73.4795 23.6622 73.1679 23.7193V23.7336C73.2718 23.7479 73.3895 23.805 73.4725 24.0763L73.8394 25.2043H73.2995L73.0225 24.2405C72.9533 24.0049 72.8218 23.9335 72.6349 23.9335H72.5172V25.2043H72.0049V22.2415V22.2344ZM72.7249 23.5194C72.9949 23.5194 73.1818 23.3695 73.1818 23.0697C73.1818 22.727 73.0156 22.6413 72.7249 22.6413H72.5172V23.5194H72.7249Z" fill="#6B5E54"/><path d="M76.581 22.727H76.574L75.8748 25.1972H75.5079L74.8433 22.727H74.8364V25.1972H74.3726V22.2344H75.1341L75.7087 24.4475H75.7156L76.304 22.2344H77.0448V25.1972H76.581V22.727Z" fill="#6B5E54"/><path d="M79.1563 24.4832H78.194L77.9933 25.1972H77.481L78.4155 22.2344H78.9763L79.8763 25.1972H79.3501L79.1563 24.4832ZM79.0455 24.0692L78.6925 22.6841H78.6855L78.3048 24.0692H79.0455Z" fill="#6B5E54"/><path d="M80.5132 22.6621H79.8901V22.2266H81.6416V22.6621H81.0255V25.1893H80.5132V22.6621Z" fill="#6B5E54"/><path d="M82.9637 22.1875C83.5452 22.1875 84.0783 22.6444 84.0783 23.7082C84.0783 24.7719 83.5452 25.2288 82.9637 25.2288C82.3822 25.2288 81.8491 24.7719 81.8491 23.7082C81.8491 22.6444 82.3822 22.1875 82.9637 22.1875ZM82.9637 24.8147C83.2891 24.8147 83.5452 24.522 83.5452 23.7082C83.5452 22.8943 83.2822 22.6016 82.9637 22.6016C82.6452 22.6016 82.3822 22.8943 82.3822 23.7082C82.3822 24.522 82.6452 24.8147 82.9637 24.8147Z" fill="#6B5E54"/><path d="M84.6528 22.2344H85.1651V24.7617H86.0859V25.1972H84.6528V22.2344Z" fill="#6B5E54"/><path d="M87.5745 22.1875C88.1561 22.1875 88.6891 22.6444 88.6891 23.7082C88.6891 24.7719 88.1561 25.2288 87.5745 25.2288C86.993 25.2288 86.46 24.7719 86.46 23.7082C86.46 22.6444 86.993 22.1875 87.5745 22.1875ZM87.5745 24.8147C87.8999 24.8147 88.1561 24.522 88.1561 23.7082C88.1561 22.8943 87.893 22.6016 87.5745 22.6016C87.2561 22.6016 86.993 22.8943 86.993 23.7082C86.993 24.522 87.2561 24.8147 87.5745 24.8147Z" fill="#6B5E54"/><path d="M90.3989 23.5297H91.2989V25.0789C91.1535 25.1574 90.9043 25.2288 90.5443 25.2288C89.6513 25.2288 89.1736 24.5863 89.1736 23.7082C89.1736 22.83 89.6513 22.1875 90.5443 22.1875C90.8628 22.1875 91.1189 22.266 91.2228 22.316L91.1951 22.8015C91.0289 22.6944 90.8074 22.623 90.5512 22.623C90.0043 22.623 89.7136 23.0942 89.7136 23.7153C89.7136 24.3792 89.9974 24.8076 90.5235 24.8076C90.6412 24.8076 90.752 24.779 90.8212 24.7505V23.9509H90.3989V23.5368V23.5297Z" fill="#6B5E54"/><path d="M92.5589 24.0042L91.7351 22.2266H92.2889L92.8359 23.4117L93.3481 22.2266H93.902L93.0781 24.0114V25.1893H92.5659V24.0042H92.5589Z" fill="#6B5E54"/><path d="M96.9759 24.9225C96.8097 25.1081 96.6643 25.2366 96.3113 25.2366C95.6813 25.2366 95.3975 24.8297 95.3975 24.3728C95.3975 23.8588 95.7367 23.616 95.9167 23.5232C95.7782 23.3376 95.619 23.1734 95.619 22.8664C95.619 22.588 95.8198 22.1953 96.3805 22.1953C96.8928 22.1953 97.0866 22.5451 97.0866 22.8378C97.0866 23.2376 96.7613 23.4804 96.5743 23.6232L97.0105 24.23C97.1282 24.0372 97.1628 23.7659 97.1628 23.5518H97.6128C97.6128 23.8588 97.5228 24.3014 97.2805 24.6012L97.7166 25.1938H97.1766L96.9759 24.9225ZM96.1797 23.8302C96.0274 23.9301 95.889 24.0801 95.889 24.3514C95.889 24.6726 96.1451 24.8368 96.3251 24.8368C96.5051 24.8368 96.6436 24.7369 96.7405 24.6155L96.1797 23.8302ZM96.3597 22.5166C96.1867 22.5166 96.0551 22.6451 96.0551 22.8378C96.0551 23.052 96.2074 23.2091 96.3113 23.3376C96.4636 23.2305 96.6643 23.0592 96.6643 22.8164C96.6643 22.6237 96.5397 22.5166 96.3667 22.5166H96.3597Z" fill="#6B5E54"/><path d="M100.555 24.4832H99.5925L99.3917 25.1972H98.8794L99.814 22.2344H100.375L101.275 25.1972H100.749L100.555 24.4832ZM100.451 24.0692L100.098 22.6841H100.091L99.7101 24.0692H100.451Z" fill="#6B5E54"/><path d="M101.725 22.2344H103.193V22.6699H102.237V23.4623H103.144V23.8978H102.237V24.7688H103.234V25.2043H101.725V22.2415V22.2344Z" fill="#6B5E54"/><path d="M103.809 24.6148C103.905 24.6862 104.127 24.8005 104.397 24.8005C104.619 24.8005 104.819 24.672 104.819 24.3721C104.819 24.1579 104.702 24.0651 104.452 23.9223L104.189 23.7724C103.912 23.6082 103.732 23.3798 103.732 22.9942C103.732 22.4659 104.141 22.1875 104.612 22.1875C104.909 22.1875 105.117 22.266 105.193 22.2946L105.165 22.7515C105.041 22.7015 104.882 22.623 104.639 22.623C104.383 22.623 104.252 22.7658 104.252 22.9728C104.252 23.1941 104.39 23.2798 104.549 23.3726L104.847 23.5511C105.172 23.7439 105.332 23.9366 105.332 24.3507C105.332 24.9504 104.93 25.2431 104.397 25.2431C104.12 25.2431 103.899 25.2003 103.76 25.1146L103.788 24.6291L103.809 24.6148Z" fill="#6B5E54"/><path d="M106.377 22.6621H105.754V22.2266H107.505V22.6621H106.889V25.1893H106.377V22.6621Z" fill="#6B5E54"/><path d="M108.011 22.2344H108.523V23.4409H109.347V22.2344H109.859V25.1972H109.347V23.8907H108.523V25.1972H108.011V22.2344Z" fill="#6B5E54"/><path d="M110.572 22.2344H112.04V22.6699H111.085V23.4623H111.991V23.8978H111.085V24.7688H112.081V25.2043H110.572V22.2415V22.2344Z" fill="#6B5E54"/><path d="M113.106 22.6621H112.483V22.2266H114.234V22.6621H113.618V25.1893H113.106V22.6621Z" fill="#6B5E54"/><path d="M114.74 22.2344H115.252V25.1972H114.74V22.2344Z" fill="#6B5E54"/><path d="M117.744 25.1295C117.641 25.1867 117.391 25.2366 117.142 25.2366C116.297 25.2366 115.861 24.5798 115.861 23.716C115.861 22.8521 116.297 22.1953 117.128 22.1953C117.412 22.1953 117.647 22.2738 117.744 22.3167L117.717 22.8021C117.613 22.745 117.447 22.6379 117.191 22.6379C116.768 22.6379 116.401 22.9449 116.401 23.7088C116.401 24.4727 116.768 24.7797 117.191 24.7797C117.44 24.7797 117.599 24.7155 117.717 24.6298L117.744 25.1295Z" fill="#6B5E54"/><path d="M4.81139 18.192V6.02672C5.84982 4.95584 6.87441 4.39898 7.88515 4.349C9.1105 4.349 9.72664 5.3128 9.72664 7.2404V18.192C10.4328 18.3134 11.2012 18.3705 12.025 18.3705C12.8489 18.3705 13.6173 18.3134 14.3234 18.192V6.06242C15.4103 4.92014 16.4211 4.349 17.3626 4.349C18.6087 4.349 19.2387 5.29852 19.2387 7.2047V15.5505C19.2387 16.5285 19.4256 17.2496 19.8064 17.7279C20.1802 18.2063 20.8725 18.4419 21.8763 18.4419C22.8801 18.4419 23.7939 18.1135 24.6178 17.4424C24.1262 16.707 23.877 15.579 23.877 14.0512V5.77685C23.877 4.11341 23.4824 2.76409 22.6932 1.7289C21.904 0.693713 20.7548 0.179688 19.2456 0.179688C17.3833 0.179688 15.5419 1.0364 13.7281 2.74981C12.9181 1.0364 11.5543 0.179688 9.62279 0.179688C7.99592 0.179688 6.3552 0.950725 4.70755 2.49994C4.40294 1.02212 3.55143 0.286776 2.15993 0.286776H0.429209L0.2146 0.536649V18.192C0.920733 18.3134 1.68917 18.3705 2.513 18.3705C3.33682 18.3705 4.10526 18.3134 4.81139 18.192Z" fill="#241F1C"/><path d="M27.0339 17.0507C27.4908 17.5504 28.0723 17.9502 28.7646 18.2429C29.4569 18.5428 30.2669 18.6855 31.1876 18.6855C33.0014 18.6855 34.6767 17.9359 36.2067 16.4367C36.9128 17.6004 38.0343 18.2786 39.5643 18.4714C39.8689 18.2358 40.1735 17.8788 40.485 17.4005C40.7966 16.9221 41.0043 16.4724 41.122 16.044C40.4643 15.5443 40.132 14.6662 40.132 13.4025V6.09192C40.132 4.07152 39.5643 2.558 38.4359 1.56565C37.3074 0.566153 35.8536 0.0664062 34.0883 0.0664062C31.423 0.0664062 28.8408 0.601849 26.3485 1.67273C26.487 3.15056 26.8885 4.25 27.5531 4.99248C29.9553 4.15719 31.7484 3.74311 32.9253 3.74311C34.6698 3.74311 35.5421 4.6498 35.5421 6.45602V7.41982C34.836 7.34843 33.846 7.31273 32.5722 7.31273C31.5822 7.31273 30.6684 7.44124 29.8307 7.70539C28.9931 7.96954 28.2662 8.34792 27.6362 8.84767C27.0131 9.34742 26.5285 9.96853 26.1893 10.7182C25.8501 11.4678 25.677 12.3388 25.677 13.3383C25.677 14.0308 25.7878 14.6947 26.0162 15.3372C26.2378 15.9798 26.5839 16.5509 27.0408 17.0507H27.0339ZM31.0492 10.968C31.5891 10.5754 32.3784 10.3826 33.4168 10.3826C33.7491 10.3826 34.0883 10.3969 34.4414 10.4183C34.7944 10.4397 35.1614 10.4683 35.5352 10.4897V13.5953C34.4968 14.6447 33.3891 15.1659 32.2122 15.1659C31.5961 15.1659 31.1184 14.966 30.7653 14.5805C30.4123 14.1878 30.2323 13.6381 30.2323 12.9242C30.2323 12.0175 30.5023 11.375 31.0422 10.9823L31.0492 10.968Z" fill="#241F1C"/><path d="M49.7686 14.942L53.2508 0.499333C53.7908 0.356549 54.4762 0.285156 55.3 0.285156C56.1238 0.285156 56.8784 0.406523 57.5638 0.642118L57.7438 0.927688L53.2162 17.6906C52.4408 20.5178 51.4509 22.6096 50.267 23.966C49.0763 25.3225 47.2902 26.0007 44.9087 26.0007H0.214609C0.0692288 25.4867 0 24.9084 0 24.2944C0 23.6804 0.179995 23.2164 0.526139 22.9237C0.879206 22.631 1.4538 22.481 2.24301 22.481C2.24301 22.481 44.0711 22.481 44.9918 22.481C46.8056 22.481 48.024 21.2959 48.7579 18.8686L48.8963 18.4045" fill="#241F1C"/><path d="M68.4119 0C66.5012 0 64.8743 0.678228 63.5312 2.03468C63.0397 0.870987 62.1674 0.28557 60.9144 0.28557H59.606L59.3914 0.535443V25.6441L59.606 25.894H61.4059C62.3267 25.894 62.9705 25.6798 63.3512 25.2515C63.7251 24.8231 63.9189 24.0735 63.9189 23.0026V17.5482C65.1235 18.1908 66.335 18.512 67.5604 18.512C68.5296 18.512 69.4295 18.2979 70.2672 17.8695C71.1049 17.4412 71.8318 16.8272 72.4618 16.0347C73.0848 15.2351 73.5833 14.2713 73.9433 13.1291C74.3102 11.9868 74.4902 10.7017 74.4902 9.27387C74.4902 6.39676 73.9571 4.13362 72.8979 2.47732C71.8387 0.828152 70.3434 0 68.4049 0L68.4119 0ZM69.0142 13.4289C68.4949 14.4355 67.7404 14.9424 66.7504 14.9424C65.8989 14.9424 64.9574 14.5997 63.9189 13.9072V5.63286C64.7912 4.39777 65.8643 3.77666 67.1381 3.77666C67.9134 3.77666 68.5503 4.21215 69.0488 5.076C69.5403 5.94699 69.7895 7.30344 69.7895 9.15964C69.7895 11.0158 69.5265 12.4151 69.0142 13.4218V13.4289Z" fill="#241F1C"/><path d="M90.9667 13.1551V0.49718C90.399 0.375813 89.6167 0.318699 88.6129 0.318699C87.6091 0.318699 86.8476 0.375813 86.3353 0.49718V12.6624C85.2484 13.7547 84.0853 14.3045 82.8323 14.3045C82.1262 14.3045 81.6416 14.0832 81.3854 13.6477C81.1223 13.205 80.9977 12.4768 80.9977 11.4559V3.1387C80.9977 2.16776 80.8108 1.43242 80.4301 0.946952C80.0562 0.461484 79.3501 0.21875 78.3255 0.21875C77.3009 0.21875 76.4009 0.554294 75.6187 1.21824C76.1102 2.00356 76.3594 3.13156 76.3594 4.60938V12.4197C76.3594 14.2474 76.7748 15.7252 77.5986 16.846C78.4224 17.9669 79.627 18.5238 81.2054 18.5238C83.1369 18.5238 85.013 17.667 86.8268 15.9536C87.4845 17.4743 88.6752 18.3167 90.399 18.4881C90.7313 18.2525 91.0428 17.9026 91.3336 17.4529C91.6313 17.0031 91.832 16.5605 91.9497 16.1321C91.2921 15.561 90.9598 14.5758 90.9598 13.1693L90.9667 13.1551Z" fill="#241F1C"/><path d="M51.0286 13.8235C50.3779 13.9806 49.8794 13.8663 49.5402 13.4879C49.201 13.1096 48.9102 12.4171 48.6818 11.4033L46.7572 3.82142C46.3903 2.26506 46.0095 1.05853 45.5596 0.651593C44.5696 -0.240811 42.0843 0.337467 41.3228 0.858631C41.835 2.76481 44.8396 13.288 44.8396 13.288C45.2619 15.1014 45.7742 16.5435 46.7918 17.4645C47.8095 18.3855 49.0487 18.6782 50.5025 18.3355" fill="#241F1C"/><path d="M102.992 0.25054C100.894 0.25054 99.3988 1.30715 98.4988 3.4275C97.7927 1.52846 96.4843 0.457578 94.5735 0.214844C94.2689 0.450439 93.9643 0.807401 93.6736 1.28573C93.3759 1.76406 93.182 2.21383 93.092 2.64218C93.9643 3.40608 94.4005 4.62689 94.4005 6.31889V18.1986C95.1551 18.32 95.9373 18.3771 96.7542 18.3771C97.5711 18.3771 98.3257 18.32 99.0319 18.1986V6.81864C99.8834 5.34796 100.991 4.60548 102.355 4.60548C103.082 4.65545 103.629 4.73398 103.982 4.85535C104.736 3.62026 105.11 2.171 105.11 0.500413C104.473 0.336211 103.767 0.25054 102.992 0.25054Z" fill="#241F1C"/><path d="M119.233 4.52628C118.914 3.59818 118.437 2.79858 117.8 2.12035C117.163 1.44213 116.387 0.920962 115.467 0.549721C114.546 0.178481 113.487 0 112.282 0C111.078 0 110.053 0.228456 109.139 0.678228C108.218 1.128 107.443 1.76339 106.806 2.5844C106.169 3.40542 105.685 4.39063 105.359 5.54719C105.027 6.70375 104.861 7.98881 104.861 9.41666C104.861 12.4865 105.505 14.7996 106.785 16.356C108.066 17.9124 109.963 18.6905 112.462 18.6905C115.1 18.6905 117.364 18.0123 119.247 16.6558C119.06 15.4921 118.624 14.5498 117.938 13.8358C116.173 14.6426 114.601 15.0495 113.238 15.0495C111.874 15.0495 110.995 14.6783 110.461 13.9287C109.928 13.179 109.631 12.151 109.561 10.8445H119.316C119.434 10.3233 119.53 9.79504 119.6 9.25245C119.669 8.71701 119.703 8.15301 119.703 7.56045C119.703 6.46815 119.544 5.45438 119.226 4.52628H119.233ZM115.397 7.56045H109.527C109.665 4.75473 110.655 3.3483 112.497 3.3483C113.487 3.3483 114.221 3.69099 114.691 4.38349C115.162 5.076 115.397 5.98982 115.397 7.1321V7.56045Z" fill="#241F1C"/><path d="M136 7.64883H132.186V3.80078H129.257V7.64883H125.443V10.5973H129.257V14.4454H132.186V10.5973H136V7.64883Z" fill="#FF6E0E"/></svg>`;
+
+  const logoImg = new Image();
+  logoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(OFFICIAL_LOGO_SVG);
+
+  const state = {
+    layout: 'bottom', // 'bottom' | 'center'
+    eyebrow: 'ANTI-AGING',
+    title: '*눈가 잔주름*이\n눈에 띄는 이유',
+    subtitle: '원인별 맞춤 눈가 관리 방법',
+    fontSize: 68,
+    photo: null,
+    photoPosY: 20,   // 0..100
+    photoZoom: 100,  // 100..170
+    fadeHeight: 50   // 30..80 (percentage from bottom where fade becomes strong)
+  };
+
+  const PRESETS = {
+    skintag: {
+      eyebrow: 'SKIN LESION',
+      title: '목·겨드랑이 작은 돌기\n*쥐젖* 확인하기',
+      subtitle: '피부 연성섬유종 특징과 관리 가이드',
+      fontSize: 66
+    },
+    eyewrinkle: {
+      eyebrow: 'ANTI-AGING',
+      title: '*눈가 잔주름*이\n눈에 띄는 이유',
+      subtitle: '원인별 맞춤 눈가 관리 방법',
+      fontSize: 68
+    },
+    hydration: {
+      eyebrow: 'SKIN BARRIER',
+      title: '피부가 자꾸 *건조하고*\n당기는 이유',
+      subtitle: '속건조 원인과 수분 장벽 케어',
+      fontSize: 68
+    },
+    event: {
+      eyebrow: 'MONTHLY EVENT',
+      title: '메이퓨어 고덕점\n*이달의 시술 혜택*',
+      subtitle: '네이버 예약 시 간편하게 상담 가능합니다',
+      fontSize: 68
+    },
+    notice: {
+      eyebrow: 'CLINIC NOTICE',
+      title: '고덕점 *진료 일정*\n및 휴진 안내',
+      subtitle: '내원 전 진료 시간을 꼭 확인해 주세요',
+      fontSize: 70
+    }
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // Exact warm orange-apricot aura frame matching approved #1 & #2
+  function drawAuraBackground() {
+    ctx.fillStyle = '#FFF8F1';
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    const blobs = [
+      [108, 86, 680, 'rgba(255, 146, 51, 0.46)', 'rgba(255, 178, 102, 0.14)'],
+      [994, 151, 650, 'rgba(255, 204, 138, 0.56)', 'rgba(255, 224, 184, 0.16)'],
+      [950, 950, 620, 'rgba(255, 132, 43, 0.40)', 'rgba(255, 186, 128, 0.14)'],
+      [151, 929, 620, 'rgba(255, 212, 168, 0.52)', 'rgba(255, 236, 212, 0.14)'],
+      [540, 518, 480, 'rgba(255, 249, 242, 0.92)', 'rgba(255, 249, 242, 0)']
+    ];
+    for (const [cx, cy, r, c0, c1] of blobs) {
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, c0);
+      g.addColorStop(0.55, c1);
+      g.addColorStop(0.85, 'rgba(255,248,241,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1080);
+    }
+  }
+
+  // Draw multi-pass white halo shadow + tracked rich text (*accent* in #FF6E0E)
+  function drawTrackedRichLine(line, centerX, y, fontSize, weight, baseColor, accentColor, withHalo) {
+    const tokens = [];
+    const regex = /\*([^*]+)\*/g;
+    let last = 0, m;
+    while ((m = regex.exec(line)) !== null) {
+      if (m.index > last) tokens.push({ text: line.slice(last, m.index), accent: false });
+      tokens.push({ text: m[1], accent: true });
+      last = regex.lastIndex;
+    }
+    if (last < line.length) tokens.push({ text: line.slice(last), accent: false });
+
+    ctx.font = `${weight} ${fontSize}px "WantedSansStudio", -apple-system, sans-serif`;
+    const spacing = fontSize * -0.03;
+
+    let totalW = 0;
+    const chars = [];
+    for (const tok of tokens) {
+      for (const ch of [...tok.text]) {
+        const w = ctx.measureText(ch).width;
+        chars.push({ ch, w, accent: tok.accent });
+        totalW += w + spacing;
+      }
+    }
+    if (chars.length > 0) totalW -= spacing;
+
+    const startX = centerX - totalW / 2;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    const passes = withHalo
+      ? [
+          { blur: 28, color: 'rgba(255,255,255,1)', oy: 0 },
+          { blur: 14, color: 'rgba(255,255,255,0.98)', oy: 0 },
+          { blur: 6,  color: 'rgba(255,255,255,0.95)', oy: 2 }
+        ]
+      : [{ blur: 0, color: 'transparent', oy: 0 }];
+
+    for (const p of passes) {
+      ctx.save();
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = p.blur;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = p.oy;
+      let x = startX;
+      for (const item of chars) {
+        ctx.fillStyle = item.accent ? accentColor : baseColor;
+        ctx.fillText(item.ch, x, y);
+        x += item.w + spacing;
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawTrackedText(text, centerX, y, fontStr, color, trackingEm, withHalo) {
+    ctx.font = fontStr;
+    const sizeMatch = fontStr.match(/(\d+(?:\.\d+)?)px/);
+    const px = sizeMatch ? parseFloat(sizeMatch[1]) : 24;
+    const spacing = px * trackingEm;
+    const chars = [...text];
+    let totalW = 0;
+    const widths = chars.map(ch => {
+      const w = ctx.measureText(ch).width;
+      totalW += w + spacing;
+      return w;
+    });
+    if (chars.length > 0) totalW -= spacing;
+
+    const startX = centerX - totalW / 2;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    const passes = withHalo
+      ? [
+          { blur: 18, color: 'rgba(255,255,255,1)' },
+          { blur: 8,  color: 'rgba(255,255,255,0.98)' }
+        ]
+      : [{ blur: 0, color: 'transparent' }];
+
+    for (const p of passes) {
+      ctx.save();
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = p.blur;
+      ctx.fillStyle = color;
+      let x = startX;
+      chars.forEach((ch, i) => {
+        ctx.fillText(ch, x, y);
+        x += widths[i] + spacing;
+      });
+      ctx.restore();
+    }
+  }
+
+  function drawFooterLogo() {
+    const logoY = 988;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      const w = 146, h = 28;
+      ctx.drawImage(logoImg, 540 - w / 2, logoY - h / 2, w, h);
+    }
+    drawTrackedText('고덕점', 540, 1022, '400 15.5px "WantedSansStudio", -apple-system, sans-serif', '#7C6E63', -0.03, false);
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, 1080, 1080);
+
+    // 1. Unified warm orange-apricot aura outer frame
+    drawAuraBackground();
+
+    // 2. Inner rounded card geometry (matches approved 80px padding & 30px radius)
+    const cx = 80, cy = 80, cw = 920, ch = 864, cr = 30;
+
+    // Card outer shadow + warm-white base
+    ctx.save();
+    ctx.shadowColor = 'rgba(186, 98, 28, 0.10)';
+    ctx.shadowBlur = 54;
+    ctx.shadowOffsetY = 22;
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.fillStyle = state.photo ? '#FFFFFF' : 'rgba(255, 255, 255, 0.94)';
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Clipped photo + soft white fade inside the rounded card
+    ctx.save();
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.clip();
+
+    const hasPhoto = Boolean(state.photo);
+    if (hasPhoto) {
+      const img = state.photo;
+      const baseScale = Math.max(cw / img.width, ch / img.height);
+      const scale = baseScale * (state.photoZoom / 100);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      const dx = cx + (cw - dw) / 2;
+      const dy = cy + (ch - dh) * (state.photoPosY / 100);
+      ctx.drawImage(img, dx, dy, dw, dh);
+
+      // Soft white veil: keeps upper subject crisp, smoothly fades lower text area to bright white
+      const veil = ctx.createLinearGradient(0, cy, 0, cy + ch);
+      if (state.layout === 'bottom') {
+        const startFade = Math.max(0.18, 1 - (state.fadeHeight / 100));
+        const midFade = Math.min(0.92, startFade + 0.22);
+        veil.addColorStop(0.0, 'rgba(255, 255, 255, 0.18)');
+        veil.addColorStop(0.18, 'rgba(255, 255, 255, 0.0)');
+        veil.addColorStop(startFade, 'rgba(255, 255, 255, 0.0)');
+        veil.addColorStop(midFade, 'rgba(255, 255, 255, 0.68)');
+        veil.addColorStop(0.88, 'rgba(255, 255, 255, 0.92)');
+        veil.addColorStop(1.0, 'rgba(255, 255, 255, 0.96)');
+      } else {
+        // Center text over photo: gentle all-around milk veil so text pops cleanly
+        veil.addColorStop(0.0, 'rgba(255, 255, 255, 0.56)');
+        veil.addColorStop(0.5, 'rgba(255, 255, 255, 0.78)');
+        veil.addColorStop(1.0, 'rgba(255, 255, 255, 0.84)');
+      }
+      ctx.fillStyle = veil;
+      ctx.fillRect(cx, cy, cw, ch);
+    }
+
+    ctx.restore();
+
+    // Crisp 1.5px white card border
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 4. Eyebrow + tapered orange hairline
+    if (state.eyebrow.trim()) {
+      drawTrackedText(
+        state.eyebrow.trim().toUpperCase(),
+        540,
+        142,
+        '700 26px "Cormorant", Georgia, serif',
+        '#3A2E26',
+        0.16,
+        hasPhoto
+      );
+      const lineGrad = ctx.createLinearGradient(465, 0, 615, 0);
+      lineGrad.addColorStop(0, 'rgba(255, 214, 179, 0)');
+      lineGrad.addColorStop(0.2, '#FFD6B3');
+      lineGrad.addColorStop(0.5, '#FF6E0E');
+      lineGrad.addColorStop(0.8, '#FFD6B3');
+      lineGrad.addColorStop(1, 'rgba(255, 214, 179, 0)');
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(465, 166, 150, 2);
+    }
+
+    // 5. Main Title + Subtitle
+    const lines = state.title.split('\n').filter(l => l.trim().length > 0);
+    const hasSub = state.subtitle.trim().length > 0;
+    const lineH = state.fontSize * 1.25;
+
+    if (state.layout === 'bottom' && hasPhoto) {
+      // Bottom-aligned text block (leaves upper 55%+ clear for photo subject)
+      const subY = 876;
+      const lastLineY = hasSub ? 802 : 842;
+      const firstLineY = lastLineY - (lines.length - 1) * lineH;
+
+      lines.forEach((line, idx) => {
+        drawTrackedRichLine(
+          line,
+          540,
+          firstLineY + idx * lineH,
+          state.fontSize,
+          700,
+          '#1E1916',
+          '#FF6E0E',
+          true
+        );
+      });
+
+      if (hasSub) {
+        drawTrackedText(
+          state.subtitle.trim(),
+          540,
+          subY,
+          '500 24px "WantedSansStudio", -apple-system, sans-serif',
+          '#54473E',
+          -0.03,
+          true
+        );
+      }
+    } else {
+      // Centered layout (when no photo or user picks center layout)
+      const centerY = hasSub ? 496 : 520;
+      const firstLineY = centerY - ((lines.length - 1) * lineH) / 2;
+      lines.forEach((line, idx) => {
+        drawTrackedRichLine(
+          line,
+          540,
+          firstLineY + idx * lineH,
+          state.fontSize,
+          700,
+          '#1E1916',
+          '#FF6E0E',
+          hasPhoto
+        );
+      });
+
+      if (hasSub) {
+        drawTrackedText(
+          state.subtitle.trim(),
+          540,
+          828,
+          '500 24px "WantedSansStudio", -apple-system, sans-serif',
+          '#6B5F57',
+          -0.03,
+          hasPhoto
+        );
+      }
+    }
+
+    // 6. Official maypure+ logo & slim 고덕점 footer
+    drawFooterLogo();
+  }
+
+  // Helper to load image File or Blob
+  function loadPhotoFile(file, label) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        state.photo = img;
+        document.getElementById('photoName').textContent = label || file.name || '불러온 사진';
+        document.getElementById('clearPhotoBtn').style.display = 'inline-block';
+        const sliders = document.getElementById('photoSliders');
+        sliders.style.opacity = '1';
+        sliders.style.pointerEvents = 'auto';
+        render();
+        showToast('사진이 카드 안에 적용되었습니다');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Mode buttons
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.layout = btn.dataset.layout;
+      render();
+    });
+  });
+
+  // Presets
+  document.querySelectorAll('.preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const p = PRESETS[chip.dataset.preset];
+      state.eyebrow = p.eyebrow;
+      state.title = p.title;
+      state.subtitle = p.subtitle;
+      state.fontSize = p.fontSize;
+      document.getElementById('eyebrow').value = p.eyebrow;
+      document.getElementById('title').value = p.title;
+      document.getElementById('subtitle').value = p.subtitle;
+      document.getElementById('fontSize').value = p.fontSize;
+      document.getElementById('sizeLabel').textContent = p.fontSize + 'px';
+      render();
+    });
+  });
+
+  // Text & slider inputs
+  document.getElementById('eyebrow').addEventListener('input', e => { state.eyebrow = e.target.value; render(); });
+  document.getElementById('title').addEventListener('input', e => { state.title = e.target.value; render(); });
+  document.getElementById('subtitle').addEventListener('input', e => { state.subtitle = e.target.value; render(); });
+
+  document.getElementById('fontSize').addEventListener('input', e => {
+    state.fontSize = parseInt(e.target.value, 10);
+    document.getElementById('sizeLabel').textContent = state.fontSize + 'px';
+    render();
+  });
+
+  document.getElementById('photoPosY').addEventListener('input', e => {
+    state.photoPosY = parseInt(e.target.value, 10);
+    document.getElementById('posYLabel').textContent = state.photoPosY + '%';
+    render();
+  });
+
+  document.getElementById('photoZoom').addEventListener('input', e => {
+    state.photoZoom = parseInt(e.target.value, 10);
+    document.getElementById('zoomLabel').textContent = state.photoZoom + '%';
+    render();
+  });
+
+  document.getElementById('fadeHeight').addEventListener('input', e => {
+    state.fadeHeight = parseInt(e.target.value, 10);
+    document.getElementById('fadeLabel').textContent = state.fadeHeight + '%';
+    render();
+  });
+
+  // File input & clear
+  document.getElementById('photoInput').addEventListener('change', e => {
+    if (e.target.files[0]) loadPhotoFile(e.target.files[0]);
+  });
+
+  document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+    state.photo = null;
+    document.getElementById('photoInput').value = '';
+    document.getElementById('photoName').textContent = '클릭하거나 사진을 여기로 끌어다 놓으세요';
+    document.getElementById('clearPhotoBtn').style.display = 'none';
+    const sliders = document.getElementById('photoSliders');
+    sliders.style.opacity = '0.45';
+    sliders.style.pointerEvents = 'none';
+    render();
+  });
+
+  // Drag & drop on dropzone and canvas
+  ['dropzone', 'canvasFrame'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      el.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
+    });
+  });
+
+  // Clipboard paste (Cmd+V / Ctrl+V) for images
+  window.addEventListener('paste', e => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        loadPhotoFile(item.getAsFile(), '클립보드 붙여넣기 사진');
+        break;
+      }
+    }
+  });
+
+  // Download PNG
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const cleanName = state.title.replace(/[*]/g, '').replace(/\s+/g, '_').slice(0, 26) || 'thumbnail';
+    const link = document.createElement('a');
+    link.download = `maypure_godeok_${cleanName}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('1080×1080 고해상도 PNG로 저장되었습니다');
+  });
+
+  // Copy image to clipboard
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    canvas.toBlob(async blob => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('이미지가 클립보드에 복사되었습니다');
+      } catch (err) {
+        showToast('브라우저 권한상 복사가 제한되어 PNG 저장을 이용해 주세요');
+      }
+    }, 'image/png');
+  });
+
+  logoImg.onload = () => render();
+  document.fonts.ready.then(() => render());
+  setTimeout(render, 250);
+</script>
+</body>
+</html>
