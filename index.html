@@ -47,12 +47,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    flex-wrap: wrap;
   }
 
   .header-left {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
   }
 
   .header-title {
@@ -78,12 +80,12 @@
 
   .workspace {
     flex: 1;
-    max-width: 1220px;
+    max-width: 1240px;
     width: 100%;
     margin: 0 auto;
-    padding: 28px 24px 40px;
+    padding: 26px 24px 44px;
     display: grid;
-    grid-template-columns: 440px 1fr;
+    grid-template-columns: 460px 1fr;
     gap: 32px;
     align-items: start;
   }
@@ -130,6 +132,201 @@
     font-weight: 400;
     color: #9A8D83;
     font-size: 11.5px;
+  }
+
+  /* AI Copy Recommender Card */
+  .ai-box {
+    background: linear-gradient(180deg, #FFF9F3 0%, #FFFDFB 100%);
+    border: 1.5px solid #FFE0C2;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ai-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #241F1C;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ai-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FF6E0E;
+    background: #FFF0E1;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .ai-input-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .ai-input-row input {
+    background: #FFFFFF;
+    border: 1.5px solid #F0DFCE;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #241F1C;
+    outline: none;
+  }
+
+  .ai-input-row input:focus {
+    border-color: #FF6E0E;
+  }
+
+  .ai-btn {
+    border: none;
+    border-radius: 11px;
+    background: #241F1C;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .ai-btn:hover {
+    background: #FF6E0E;
+  }
+
+  .ai-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .ai-results {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ai-card {
+    text-align: left;
+    width: 100%;
+    border: 1px solid #EFE4D8;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ai-card:hover {
+    border-color: #FF6E0E;
+    background: #FFF9F4;
+    transform: translateY(-1px);
+  }
+
+  .ai-card.selected {
+    border-color: #FF6E0E;
+    background: #FFF4EA;
+  }
+
+  .ai-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9A8A7E;
+  }
+
+  .ai-card-style {
+    font-weight: 700;
+    color: #FF6E0E;
+  }
+
+  .ai-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #241F1C;
+    line-height: 1.35;
+  }
+
+  .ai-card-title .hl {
+    color: #FF6E0E;
+  }
+
+  .ai-card-sub {
+    font-size: 11.5px;
+    color: #7D7066;
+  }
+
+  .ai-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ai-more-btn {
+    border: 1px solid #EBDCD0;
+    background: #FFFFFF;
+    color: #6B5F57;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .ai-more-btn:hover {
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+  }
+
+  .api-toggle {
+    font-size: 11px;
+    color: #9A8D83;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: inherit;
+  }
+
+  .api-panel {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed #EFE0D2;
+  }
+
+  .api-panel.open {
+    display: flex;
+  }
+
+  .api-panel input {
+    font-size: 12px;
+    padding: 7px 10px;
+    border: 1px solid #E6DDD3;
+    border-radius: 8px;
+    background: #FFFFFF;
   }
 
   .mode-grid {
@@ -180,7 +377,7 @@
 
   textarea {
     resize: vertical;
-    min-height: 78px;
+    min-height: 76px;
     line-height: 1.45;
   }
 
@@ -194,7 +391,7 @@
     font-family: inherit;
     font-size: 12px;
     font-weight: 500;
-    padding: 5px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
     border: 1px solid #E8DFD5;
     background: #FFFFFF;
@@ -212,7 +409,7 @@
   .photo-dropzone {
     border: 1.5px dashed #DECFC1;
     border-radius: 14px;
-    padding: 16px 14px;
+    padding: 15px 14px;
     text-align: center;
     background: #FCF9F6;
     cursor: pointer;
@@ -222,7 +419,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
 
   .photo-dropzone:hover, .photo-dropzone.dragover {
@@ -243,13 +440,95 @@
     gap: 8px;
   }
 
+  .ai-photo-box {
+    background: #FCF8F4;
+    border: 1px solid #EFE1D3;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-photo-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+  }
+
+  .ai-photo-row input {
+    background: #FFFFFF;
+    border: 1.5px solid #EAE0D5;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #241F1C;
+    outline: none;
+  }
+
+  .ai-photo-row input:focus {
+    border-color: #FF6E0E;
+  }
+
+  .ai-photo-btn {
+    border: none;
+    border-radius: 10px;
+    background: #FF6E0E;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 0 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+  }
+
+  .ai-photo-btn:hover { opacity: 0.9; }
+  .ai-photo-btn:disabled { opacity: 0.55; cursor: wait; }
+
+  .sample-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sample-chip {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid #E8DDD2;
+    background: #FFFFFF;
+    color: #6B5F57;
+    cursor: pointer;
+  }
+
+  .sample-chip:hover {
+    border-color: #FF6E0E;
+    color: #FF6E0E;
+  }
+
+  .ai-photo-status {
+    font-size: 11.5px;
+    color: #FF6E0E;
+    display: none;
+  }
+
+  .ai-photo-status.show {
+    display: block;
+  }
+
   .clear-photo-btn {
     border: 1px solid #E6DDD3;
     background: #FFFFFF;
     color: #7D7066;
     font-family: inherit;
     font-size: 12px;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 8px;
     cursor: pointer;
   }
@@ -402,33 +681,72 @@
   <main class="workspace">
     <!-- Controls -->
     <section class="panel">
-      <div class="field">
-        <label>레이아웃 배치</label>
-        <div class="mode-grid">
-          <button class="mode-btn active" data-layout="bottom">사진 + 하단 텍스트 (추천)</button>
-          <button class="mode-btn" data-layout="center">텍스트 중앙 배치</button>
-        </div>
-      </div>
 
-      <div class="field">
-        <label>빠른 예시 불러오기</label>
+      <!-- AI Copy Recommender -->
+      <div class="ai-box">
+        <div class="ai-header">
+          <div class="ai-title">
+            <span>✨ AI 썸네일 멘트 추천</span>
+            <span class="ai-tag">피부과 맞춤</span>
+          </div>
+          <button type="button" class="api-toggle" id="apiToggleBtn">Gemini API 설정</button>
+        </div>
+
+        <div class="ai-input-row">
+          <input type="text" id="aiTopicInput" placeholder="주제 입력 (예: 쥐젖, 리쥬란, 슈링크, 기미, 눈가주름)" />
+          <button type="button" class="ai-btn" id="aiGenBtn">멘트 추천</button>
+        </div>
+
         <div class="presets">
-          <button class="preset-chip" data-preset="skintag">쥐젖·피부병변</button>
-          <button class="preset-chip" data-preset="eyewrinkle">눈가 잔주름</button>
-          <button class="preset-chip" data-preset="hydration">속건조·장벽</button>
-          <button class="preset-chip" data-preset="event">이달의 혜택</button>
-          <button class="preset-chip" data-preset="notice">휴진·공지</button>
+          <button type="button" class="preset-chip" data-topic="쥐젖">쥐젖</button>
+          <button type="button" class="preset-chip" data-topic="눈가 잔주름">눈가 잔주름</button>
+          <button type="button" class="preset-chip" data-topic="리쥬란 힐러">리쥬란</button>
+          <button type="button" class="preset-chip" data-topic="슈링크 리프팅">슈링크</button>
+          <button type="button" class="preset-chip" data-topic="기미 주근깨">기미·색소</button>
+          <button type="button" class="preset-chip" data-topic="속건조 피부장벽">속건조</button>
+          <button type="button" class="preset-chip" data-topic="보톡스">보톡스</button>
+          <button type="button" class="preset-chip" data-topic="이달의 이벤트">이벤트</button>
+        </div>
+
+        <div class="ai-results" id="aiResults"></div>
+
+        <div class="ai-footer-row" id="aiFooterRow" style="display:none;">
+          <span class="hint" id="aiModeNote">클릭하면 썸네일에 바로 적용됩니다</span>
+          <button type="button" class="ai-more-btn" id="aiMoreBtn">🔄 다른 표현 보기</button>
+        </div>
+
+        <div class="api-panel" id="apiPanel">
+          <span class="hint">선택 사항: Gemini API 키를 넣으면 어떤 긴 문장도 실시간 AI가 맞춤 작성합니다 (브라우저에만 저장).</span>
+          <input type="password" id="geminiKeyInput" placeholder="AIza... (비워두면 기본 피부과 스마트 엔진 사용)" />
         </div>
       </div>
 
+      <div class="section-divider"></div>
+
+      <!-- Photo Upload & AI Photo Generator -->
       <div class="field">
         <div class="photo-actions">
-          <label style="margin:0;">카드 안 사진 넣기 <span class="hint" style="margin-left:6px;">드래그 · 클릭 · Cmd+V 붙여넣기</span></label>
+          <label style="margin:0;">카드 안 사진 넣기 <span class="hint" style="margin-left:6px;">AI 생성 · 업로드 · Cmd+V</span></label>
           <button type="button" class="clear-photo-btn" id="clearPhotoBtn" style="display:none;">사진 제거</button>
         </div>
+
+        <div class="ai-photo-box">
+          <div class="ai-photo-row">
+            <input type="text" id="aiPhotoInput" value="눈가 잔주름" placeholder="원하는 사진 설명 (예: 쥐젖, 눈가 주름, 물광 피부, 리프팅)" />
+            <button type="button" class="ai-photo-btn" id="aiPhotoBtn">✨ AI 사진 생성</button>
+          </div>
+          <div class="sample-row">
+            <span class="hint">스튜디오 샘플:</span>
+            <button type="button" class="sample-chip" data-sample="skintag">쥐젖 목 피부</button>
+            <button type="button" class="sample-chip" data-sample="eyecare">눈가 관리</button>
+            <button type="button" class="sample-chip" data-sample="hydration">속건조·물광</button>
+          </div>
+          <div class="ai-photo-status" id="aiPhotoStatus">AI가 피부과 에디토리얼 사진을 생성하고 있습니다... (약 5~10초)</div>
+        </div>
+
         <label class="photo-dropzone" id="dropzone">
           <input type="file" id="photoInput" accept="image/*" style="display: none;" />
-          <strong id="photoName">클릭하거나 사진을 여기로 끌어다 놓으세요</strong>
+          <strong id="photoName">또는 내 사진 클릭 / 끌어다 놓기</strong>
           <small>사진 없이도 깔끔한 화이트 카드로 바로 저장됩니다</small>
         </label>
       </div>
@@ -443,13 +761,22 @@
           <input type="range" id="photoZoom" min="100" max="170" value="100" />
         </div>
         <div class="slider-item" style="grid-column: 1 / -1;">
-          <label>하단 흰색 페이드 높이 <span class="hint" id="fadeLabel">50%</span></label>
-          <input type="range" id="fadeHeight" min="30" max="80" value="50" />
+          <label>사진 위 흰색 배경 강도 <span class="hint" id="fadeLabel">15%</span></label>
+          <input type="range" id="fadeHeight" min="0" max="80" value="15" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>레이아웃 배치</label>
+        <div class="mode-grid">
+          <button type="button" class="mode-btn active" data-layout="center">텍스트 중앙 배치 (추천)</button>
+          <button type="button" class="mode-btn" data-layout="bottom">사진 + 하단 텍스트</button>
         </div>
       </div>
 
       <div class="section-divider"></div>
 
+      <!-- Direct Text Edit -->
       <div class="field">
         <label>상단 영문 카테고리 <span class="hint">비우면 숨김</span></label>
         <input type="text" id="eyebrow" value="ANTI-AGING" placeholder="예: SKIN LESION, ANTI-AGING, SKIN BARRIER" />
@@ -472,8 +799,8 @@
       </div>
 
       <div class="btn-row">
-        <button class="download-btn" id="downloadBtn">고해상도 PNG 저장 (1080×1080)</button>
-        <button class="copy-btn" id="copyBtn" title="이미지를 클립보드에 복사해 블로그에 바로 붙여넣기">복사</button>
+        <button type="button" class="download-btn" id="downloadBtn">고해상도 PNG 저장 (1080×1080)</button>
+        <button type="button" class="copy-btn" id="copyBtn" title="이미지를 클립보드에 복사해 블로그에 바로 붙여넣기">복사</button>
       </div>
     </section>
 
@@ -501,50 +828,296 @@
   logoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(OFFICIAL_LOGO_SVG);
 
   const state = {
-    layout: 'bottom', // 'bottom' | 'center'
+    layout: 'center',
     eyebrow: 'ANTI-AGING',
     title: '*눈가 잔주름*이\n눈에 띄는 이유',
     subtitle: '원인별 맞춤 눈가 관리 방법',
     fontSize: 68,
     photo: null,
-    photoPosY: 20,   // 0..100
-    photoZoom: 100,  // 100..170
-    fadeHeight: 50   // 30..80 (percentage from bottom where fade becomes strong)
+    photoPosY: 20,
+    photoZoom: 100,
+    fadeHeight: 15
   };
 
-  const PRESETS = {
-    skintag: {
+  // =========================================================================
+  // AI Copy Recommender (Built-in Dermatology Smart Engine + Optional Gemini)
+  // =========================================================================
+  const DERM_KNOWLEDGE = [
+    {
+      match: /쥐젖|연성섬유종|편평사마귀|사마귀|비립종|한관종|돌기|체리혈관종|점제거|점/,
       eyebrow: 'SKIN LESION',
-      title: '목·겨드랑이 작은 돌기\n*쥐젖* 확인하기',
-      subtitle: '피부 연성섬유종 특징과 관리 가이드',
-      fontSize: 66
+      curated: (kw) => [
+        { style: '증상 확인형', eyebrow: 'SKIN LESION', title: `목·얼굴 작은 돌기\n*${kw}* 확인하기`, subtitle: '비슷해 보이는 피부 병변 특징과 구분 가이드', fontSize: 66 },
+        { style: '궁금증 유발형', eyebrow: 'SKIN LESION', title: `손대면 번질까?\n*${kw}* 관리 포인트`, subtitle: '자가 제거 시 주의할 점과 올바른 케어 방법', fontSize: 66 },
+        { style: '구분·비교형', eyebrow: 'DERMATOLOGY', title: `점일까, *${kw}*일까?\n피부 돌기 구별법`, subtitle: '부위별 특징과 내원 전 체크리스트', fontSize: 66 },
+        { style: '고덕점 가이드형', eyebrow: 'CLINIC GUIDE', title: `신경 쓰이는 *${kw}*\n깔끔한 관리 기준`, subtitle: '메이퓨어의원 고덕점 피부 병변 안내', fontSize: 66 }
+      ]
     },
-    eyewrinkle: {
+    {
+      match: /눈가|잔주름|주름|다크서클|눈밑|아이|목주름|팔자|표정/,
       eyebrow: 'ANTI-AGING',
-      title: '*눈가 잔주름*이\n눈에 띄는 이유',
-      subtitle: '원인별 맞춤 눈가 관리 방법',
-      fontSize: 68
+      curated: (kw) => [
+        { style: '공감·원인형', eyebrow: 'ANTI-AGING', title: `*${kw}*이\n유독 눈에 띄는 이유`, subtitle: '피부 두께와 표정 습관별 맞춤 관리 방법', fontSize: 68 },
+        { style: '정보·구분형', eyebrow: 'ANTI-AGING', title: `웃지 않아도 남는\n*${kw}* 원인과 구분`, subtitle: '표정 주름 vs 정적 주름 체크포인트', fontSize: 66 },
+        { style: '예방·케어형', eyebrow: 'SKIN CARE', title: `얇아진 피부 탄력\n*${kw}* 관리 시작점`, subtitle: '시술 전 알아두면 좋은 단계별 케어 가이드', fontSize: 66 },
+        { style: '고덕점 가이드형', eyebrow: 'ANTI-AGING', title: `자연스러운 인상 케어\n*${kw}* 맞춤 솔루션`, subtitle: '메이퓨어의원 고덕점 안티에이징 가이드', fontSize: 64 }
+      ]
     },
-    hydration: {
+    {
+      match: /리쥬란|스킨부스터|쥬베룩|엑소좀|물광|릴리이드|샤넬|콜라겐|부스터/,
+      eyebrow: 'SKIN BOOSTER',
+      curated: (kw) => [
+        { style: '핵심 정보형', eyebrow: 'SKIN BOOSTER', title: `*${kw}* 시술 전\n효과와 권장 주기`, subtitle: '피부 장벽 회복과 탄력 케어 체크포인트', fontSize: 68 },
+        { style: '고민 공감형', eyebrow: 'SKIN BARRIER', title: `푸석하고 예민한 피부\n*${kw}*가 필요한 순간`, subtitle: '속건조·잔주름 개선을 위한 스킨부스터 가이드', fontSize: 64 },
+        { style: '시술 비교형', eyebrow: 'TREATMENT GUIDE', title: `내 피부에 맞는 선택\n*${kw}* 특징 정리`, subtitle: '피부 타입별 시술 간격과 관리 팁', fontSize: 66 },
+        { style: '애프터케어형', eyebrow: 'SKIN BOOSTER', title: `*${kw}* 시술 후\n회복 과정과 주의사항`, subtitle: '엠보싱·붉은기 진정 관리 가이드', fontSize: 66 }
+      ]
+    },
+    {
+      match: /슈링크|울쎄라|인모드|써마지|올리지오|텐써마|티타늄|리프팅|탄력|턱선|이중턱|처짐|윤곽/,
+      eyebrow: 'LIFTING CARE',
+      curated: (kw) => [
+        { style: '고민 공감형', eyebrow: 'LIFTING CARE', title: `턱선이 흐릿해 보일 때\n*${kw}* 체크하기`, subtitle: '피부 탄력 저하 원인과 맞춤 리프팅 가이드', fontSize: 66 },
+        { style: '비교·선택형', eyebrow: 'LIFTING GUIDE', title: `고주파 vs 초음파\n*${kw}* 차이점 정리`, subtitle: '내 피부 두께와 처짐에 맞는 장비 선택법', fontSize: 66 },
+        { style: '시술 가이드형', eyebrow: 'CONTOURING', title: `자연스러운 탄력선\n*${kw}* 시술 주기`, subtitle: '통증·유지 기간·권장 샷수 체크포인트', fontSize: 66 },
+        { style: '고덕점 가이드형', eyebrow: 'LIFTING CARE', title: `얼굴이 힘없이 늘어질 때\n*${kw}* 맞춤 관리`, subtitle: '메이퓨어의원 고덕점 탄력 리프팅 안내', fontSize: 64 }
+      ]
+    },
+    {
+      match: /기미|주근깨|잡티|흑자|색소|토닝|피코|미백|화이트닝|반점/,
+      eyebrow: 'PIGMENTATION',
+      curated: (kw) => [
+        { style: '구분·정보형', eyebrow: 'PIGMENTATION', title: `얼굴 갈색 반점\n*${kw}* 구분하기`, subtitle: '색소 병변별 특징과 올바른 케어 접근법', fontSize: 68 },
+        { style: '궁금증 유발형', eyebrow: 'PIGMENTATION', title: `자꾸 짙어지는 *${kw}*\n관리할 때 주의할 점`, subtitle: '자외선·열 자극과 색소 재발 관리 가이드', fontSize: 66 },
+        { style: '시술 가이드형', eyebrow: 'LASER TONING', title: `맑은 피부톤을 위한\n*${kw}* 토닝 주기`, subtitle: '색소 깊이에 따른 맞춤 레이저 케어', fontSize: 66 },
+        { style: '생활 습관형', eyebrow: 'SKIN CARE', title: `방치하면 짙어지는\n*${kw}* 예방 체크리스트`, subtitle: '시술 전후 선케어와 보습 관리 팁', fontSize: 66 }
+      ]
+    },
+    {
+      match: /모공|흉터|피지|블랙헤드|화이트헤드|아쿠아필|프락셀|포텐자|피부결/,
+      eyebrow: 'PORE CARE',
+      curated: (kw) => [
+        { style: '공감·원인형', eyebrow: 'PORE CARE', title: `화장할 때 도드라지는\n*${kw}* 넓어지는 이유`, subtitle: '피지형 vs 탄력 저하형 모공 구별과 관리법', fontSize: 64 },
+        { style: '정보·체크형', eyebrow: 'SKIN TEXTURE', title: `매끈한 피부결 케어\n*${kw}* 관리 포인트`, subtitle: '자극을 줄이면서 피부결을 정돈하는 방법', fontSize: 66 },
+        { style: '시술 가이드형', eyebrow: 'PORE CARE', title: `탄력과 피지를 동시에\n*${kw}* 맞춤 솔루션`, subtitle: '피부 타입별 시술 주기와 진정 케어', fontSize: 66 },
+        { style: '오해와 진실형', eyebrow: 'DERMATOLOGY', title: `짜면 더 커질까?\n*${kw}* 올바른 관리법`, subtitle: '잘못된 홈케어 습관과 피부과 관리 기준', fontSize: 66 }
+      ]
+    },
+    {
+      match: /여드름|트러블|좁쌀|피부염|모낭염|염증|압출|피디티|pdt|아그네스/,
+      eyebrow: 'ACNE CARE',
+      curated: (kw) => [
+        { style: '원인 분석형', eyebrow: 'ACNE CARE', title: `같은 자리에 반복되는\n*${kw}* 살펴볼 점`, subtitle: '성인 트러블 원인과 피부 장벽 관리 습관', fontSize: 66 },
+        { style: '구분·체크형', eyebrow: 'DERMATOLOGY', title: `단순 트러블일까?\n*${kw}* 구별하는 법`, subtitle: '염증 단계별 맞춤 케어와 주의사항', fontSize: 66 },
+        { style: '흉터 예방형', eyebrow: 'ACNE CARE', title: `자국 남기지 않는\n*${kw}* 진정 가이드`, subtitle: '자가 압출 주의점과 초기 염증 관리', fontSize: 66 },
+        { style: '고덕점 가이드형', eyebrow: 'SKIN CARE', title: `예민해진 피부 진정\n*${kw}* 맞춤 관리`, subtitle: '메이퓨어의원 고덕점 트러블 케어 안내', fontSize: 66 }
+      ]
+    },
+    {
+      match: /건조|당김|속건조|수부지|장벽|홍조|화끈|따가움|예민|보습|입술|각질/,
       eyebrow: 'SKIN BARRIER',
-      title: '피부가 자꾸 *건조하고*\n당기는 이유',
-      subtitle: '속건조 원인과 수분 장벽 케어',
-      fontSize: 68
+      curated: (kw) => [
+        { style: '공감·원인형', eyebrow: 'SKIN BARRIER', title: `피부가 자꾸 예민해지는\n*${kw}* 원인 체크`, subtitle: '무너진 유수분 밸런스와 장벽 회복 가이드', fontSize: 64 },
+        { style: '증상 체크형', eyebrow: 'SKIN CARE', title: `화장품 바를 때 따갑다면\n*${kw}* 확인하기`, subtitle: '단순 건조와 피부 장벽 손상 구별법', fontSize: 64 },
+        { style: '관리 가이드형', eyebrow: 'HYDRATION', title: `속부터 차오르는 보습\n*${kw}* 케어 방법`, subtitle: '계절 변화에 흔들리지 않는 피부 관리 팁', fontSize: 66 },
+        { style: '생활 습관형', eyebrow: 'SKIN BARRIER', title: `번들거리는데 속은 당기는\n*${kw}* 관리 포인트`, subtitle: '클렌징부터 보습까지 자극 줄이는 루틴', fontSize: 64 }
+      ]
     },
-    event: {
+    {
+      match: /보톡스|필러|스킨보톡스|사각턱|승모근|종아리|윤곽주사|입술필러|쁘띠/,
+      eyebrow: 'PETIT CARE',
+      curated: (kw) => [
+        { style: '핵심 가이드형', eyebrow: 'PETIT CARE', title: `*${kw}* 시술 전\n꼭 알아둘 체크포인트`, subtitle: '자연스러운 결과를 위한 용량과 주기 안내', fontSize: 66 },
+        { style: '궁금증 해소형', eyebrow: 'PETIT GUIDE', title: `*${kw}* 효과 시기와\n권장 유지 간격`, subtitle: '부위별 특징과 시술 후 주의사항 정리', fontSize: 66 },
+        { style: '내성·안전형', eyebrow: 'CLINIC GUIDE', title: `부담 없이 자연스럽게\n*${kw}* 선택 기준`, subtitle: '정품·정량 원칙과 맞춤 디자인 상담', fontSize: 66 },
+        { style: '시술 후 관리형', eyebrow: 'AFTER CARE', title: `*${kw}* 시술 후\n주의해야 할 생활 습관`, subtitle: '사우나·음주·마사지 등 회복 체크리스트', fontSize: 66 }
+      ]
+    },
+    {
+      match: /제모|레이저제모|인그로운|겨드랑이|인중|수염|털/,
+      eyebrow: 'HAIR REMOVAL',
+      curated: (kw) => [
+        { style: '궁금증 해소형', eyebrow: 'HAIR REMOVAL', title: `*${kw}* 시술 전\n준비사항과 권장 주기`, subtitle: '모발 성장 주기에 맞춘 깔끔한 제모 가이드', fontSize: 66 },
+        { style: '트러블 예방형', eyebrow: 'HAIR REMOVAL', title: `제모 후 붉고 오돌토돌\n*${kw}* 진정 관리법`, subtitle: '모낭염·인그로운 헤어 예방법 체크하기', fontSize: 64 },
+        { style: '비교·정보형', eyebrow: 'SKIN CARE', title: `면도 자극 줄이는\n*${kw}* 횟수 정리`, subtitle: '부위별 평균 횟수와 시술 후 보습 팁', fontSize: 66 },
+        { style: '고덕점 가이드형', eyebrow: 'HAIR REMOVAL', title: `피부 자극은 낮추고\n*${kw}* 깔끔하게`, subtitle: '메이퓨어의원 고덕점 레이저 제모 안내', fontSize: 66 }
+      ]
+    },
+    {
+      match: /이벤트|혜택|프로모션|할인|가격|패키지|이달/,
       eyebrow: 'MONTHLY EVENT',
-      title: '메이퓨어 고덕점\n*이달의 시술 혜택*',
-      subtitle: '네이버 예약 시 간편하게 상담 가능합니다',
-      fontSize: 68
+      curated: (kw) => [
+        { style: '프로모션형', eyebrow: 'MONTHLY EVENT', title: `메이퓨어 고덕점\n*${kw}* 안내`, subtitle: '네이버 예약 시 간편하게 상담 가능합니다', fontSize: 68 },
+        { style: '시즌 추천형', eyebrow: 'SPECIAL CARE', title: `계절 피부 고민 맞춤\n*${kw}* 모아보기`, subtitle: '내 피부에 꼭 필요한 시술만 합리적으로', fontSize: 66 },
+        { style: '첫방문·상담형', eyebrow: 'EVENT GUIDE', title: `고덕역 피부과\n*${kw}* 체크하기`, subtitle: '5호선 고덕역 4·5번 출구 도보 5분', fontSize: 68 },
+        { style: '깔끔 공지형', eyebrow: 'MAYPURe GODEOK', title: `놓치기 아까운\n*${kw}* 정리`, subtitle: '기간 및 세부 구성 안내 · 카카오톡 상담 가능', fontSize: 68 }
+      ]
     },
-    notice: {
+    {
+      match: /휴진|진료|공지|일정|시간|오시는|위치|예약|공휴일|연휴/,
       eyebrow: 'CLINIC NOTICE',
-      title: '고덕점 *진료 일정*\n및 휴진 안내',
-      subtitle: '내원 전 진료 시간을 꼭 확인해 주세요',
-      fontSize: 70
+      curated: (kw) => [
+        { style: '진료 안내형', eyebrow: 'CLINIC NOTICE', title: `메이퓨어 고덕점\n*${kw}* 안내`, subtitle: '내원 전 진료 시간을 미리 확인해 주세요', fontSize: 68 },
+        { style: '위치·예약형', eyebrow: 'LOCATION GUIDE', title: `5호선 고덕역 도보 5분\n*${kw}* 확인하기`, subtitle: '서울 강동구 동남로 73길 명일시티코아 3층', fontSize: 64 },
+        { style: '친절 공지형', eyebrow: 'CLINIC NOTICE', title: `방문 전 꼭 확인!\n*${kw}* 정리`, subtitle: '평일 10:30–20:30 · 토요일 10:00–17:00', fontSize: 68 },
+        { style: '예약 안내형', eyebrow: 'RESERVATION', title: `기다림 줄이는\n*${kw}* 이용 가이드`, subtitle: '네이버 예약 및 카카오톡 간편 상담 안내', fontSize: 66 }
+      ]
     }
-  };
+  ];
 
+  let variationOffset = 0;
+
+  function cleanKeyword(raw) {
+    let s = raw.trim().replace(/\s+/g, ' ');
+    if (s.length > 14) {
+      // Extract the core phrase if user pasted a long blog title
+      const parts = s.split(/[,/·\-|]/)[0].trim().split(' ');
+      s = parts.slice(0, 2).join(' ');
+    }
+    return s || '피부 관리';
+  }
+
+  function buildLocalSuggestions(rawTopic, offset = 0) {
+    const kw = cleanKeyword(rawTopic);
+    const matched = DERM_KNOWLEDGE.find(cat => cat.match.test(rawTopic));
+
+    const extraBank = [
+      { style: '궁금증 유발형', eyebrow: matched ? matched.eyebrow : 'SKIN CARE GUIDE', title: `자꾸 신경 쓰이는 *${kw}*\n원인부터 확인하기`, subtitle: '피부 상태에 맞춘 올바른 관리 체크포인트', fontSize: 64 },
+      { style: '체크리스트형', eyebrow: matched ? matched.eyebrow : 'DERMATOLOGY', title: `*${kw}* 시작 전\n알아두면 좋은 3가지`, subtitle: '시술 간격·주의사항·홈케어 핵심 정리', fontSize: 66 },
+      { style: '비교·가이드형', eyebrow: matched ? matched.eyebrow : 'CLINIC GUIDE', title: `내 피부에 맞는\n*${kw}* 관리 기준`, subtitle: '메이퓨어의원 고덕점 1:1 맞춤 피부 케어', fontSize: 66 },
+      { style: '공감·솔루션형', eyebrow: matched ? matched.eyebrow : 'SKIN CARE', title: `고민되는 *${kw}*\n이렇게 관리해 보세요`, subtitle: '자극은 줄이고 컨디션을 높이는 피부 가이드', fontSize: 66 }
+    ];
+
+    const primary = matched ? matched.curated(kw) : extraBank;
+    const pool = matched ? [...primary, ...extraBank] : extraBank;
+
+    const out = [];
+    for (let i = 0; i < 4; i++) {
+      out.push(pool[(offset * 2 + i) % pool.length]);
+    }
+    return out;
+  }
+
+  async function generateWithGemini(topic, apiKey) {
+    const prompt = `당신은 '메이퓨어의원 고덕점(피부과)' 네이버 블로그 전문 에디터입니다.
+주제: "${topic}"
+아래 조건을 지켜 블로그 1:1 썸네일 문구 4가지 스타일(궁금증 유발형, 핵심 정보형, 고민 공감형, 고덕점 가이드형)을 JSON 배열로만 답하세요.
+조건:
+1. 한국 의료법 준수(100%, 완치, 최고, 무조건, 부작용 없음 등 금지).
+2. title은 반드시 줄바꿈(\\n) 포함 2줄, 각 줄 6~11자 내외로 짧고 임팩트 있게 작성.
+3. 가장 핵심 키워드 1곳만 *별표*로 감싸 주황색 강조 표시 (예: "*눈가 잔주름*이\\n눈에 띄는 이유").
+4. eyebrow는 짧은 영문 대문자 카테고리 (예: "ANTI-AGING", "SKIN LESION", "LIFTING CARE", "SKIN BARRIER").
+5. subtitle은 12~22자 내외 차분한 요약.
+JSON 형식:
+[{"style":"...","eyebrow":"...","title":"...\\n...","subtitle":"..."}]`;
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
+      })
+    });
+    if (!res.ok) throw new Error('API Error ' + res.status);
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Empty JSON');
+    return parsed.slice(0, 4).map(item => ({
+      style: item.style || 'AI 추천',
+      eyebrow: (item.eyebrow || 'SKIN CARE GUIDE').toUpperCase(),
+      title: String(item.title || '').replace(/\\n/g, '\n'),
+      subtitle: item.subtitle || '',
+      fontSize: 66
+    }));
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function formatTitlePreview(title) {
+    return escapeHtml(title)
+      .replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>')
+      .replace(/\n/g, ' / ');
+  }
+
+  function applySuggestion(item, cardEl) {
+    state.eyebrow = item.eyebrow;
+    state.title = item.title;
+    state.subtitle = item.subtitle;
+    state.fontSize = item.fontSize || 66;
+
+    document.getElementById('eyebrow').value = state.eyebrow;
+    document.getElementById('title').value = state.title;
+    document.getElementById('subtitle').value = state.subtitle;
+    document.getElementById('fontSize').value = state.fontSize;
+    document.getElementById('sizeLabel').textContent = state.fontSize + 'px';
+
+    document.querySelectorAll('.ai-card').forEach(el => el.classList.remove('selected'));
+    if (cardEl) cardEl.classList.add('selected');
+
+    render();
+    showToast('추천 멘트가 썸네일에 적용되었습니다');
+  }
+
+  function renderSuggestions(list, sourceNote) {
+    const container = document.getElementById('aiResults');
+    container.innerHTML = '';
+    list.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ai-card';
+      btn.innerHTML = `
+        <div class="ai-card-meta">
+          <span class="ai-card-style">${escapeHtml(item.style)}</span>
+          <span>${escapeHtml(item.eyebrow)}</span>
+        </div>
+        <div class="ai-card-title">${formatTitlePreview(item.title)}</div>
+        <div class="ai-card-sub">${escapeHtml(item.subtitle)}</div>
+      `;
+      btn.addEventListener('click', () => applySuggestion(item, btn));
+      container.appendChild(btn);
+    });
+    document.getElementById('aiFooterRow').style.display = 'flex';
+    document.getElementById('aiModeNote').textContent = sourceNote;
+  }
+
+  async function runAiRecommend(isMore = false) {
+    const input = document.getElementById('aiTopicInput');
+    const topic = input.value.trim() || '눈가 잔주름';
+    if (!input.value.trim()) input.value = topic;
+
+    if (isMore) variationOffset += 1;
+    else variationOffset = 0;
+
+    const btn = document.getElementById('aiGenBtn');
+    const apiKey = document.getElementById('geminiKeyInput').value.trim();
+
+    if (apiKey) {
+      btn.disabled = true;
+      btn.textContent = '생성 중...';
+      try {
+        const list = await generateWithGemini(topic, apiKey);
+        renderSuggestions(list, 'Gemini AI 실시간 추천 · 클릭 시 바로 적용');
+        btn.disabled = false;
+        btn.textContent = '멘트 추천';
+        return;
+      } catch (err) {
+        showToast('Gemini 연결 실패 — 기본 피부과 추천 엔진으로 전환합니다');
+        btn.disabled = false;
+        btn.textContent = '멘트 추천';
+      }
+    }
+
+    const list = buildLocalSuggestions(topic, variationOffset);
+    renderSuggestions(list, '피부과 맞춤 AI 추천 · 클릭 시 바로 적용');
+  }
+
+  // =========================================================================
+  // Canvas Renderer (Exact Approved Orange-Apricot Aura + Photo Card Style)
+  // =========================================================================
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -563,7 +1136,6 @@
     ctx.closePath();
   }
 
-  // Exact warm orange-apricot aura frame matching approved #1 & #2
   function drawAuraBackground() {
     ctx.fillStyle = '#FFF8F1';
     ctx.fillRect(0, 0, 1080, 1080);
@@ -585,7 +1157,6 @@
     }
   }
 
-  // Draw multi-pass white halo shadow + tracked rich text (*accent* in #FF6E0E)
   function drawTrackedRichLine(line, centerX, y, fontSize, weight, baseColor, accentColor, withHalo) {
     const tokens = [];
     const regex = /\*([^*]+)\*/g;
@@ -689,14 +1260,10 @@
 
   function render() {
     ctx.clearRect(0, 0, 1080, 1080);
-
-    // 1. Unified warm orange-apricot aura outer frame
     drawAuraBackground();
 
-    // 2. Inner rounded card geometry (matches approved 80px padding & 30px radius)
     const cx = 80, cy = 80, cw = 920, ch = 864, cr = 30;
 
-    // Card outer shadow + warm-white base
     ctx.save();
     ctx.shadowColor = 'rgba(186, 98, 28, 0.10)';
     ctx.shadowBlur = 54;
@@ -706,7 +1273,6 @@
     ctx.fill();
     ctx.restore();
 
-    // 3. Clipped photo + soft white fade inside the rounded card
     ctx.save();
     roundRectPath(ctx, cx, cy, cw, ch, cr);
     ctx.clip();
@@ -722,36 +1288,37 @@
       const dy = cy + (ch - dh) * (state.photoPosY / 100);
       ctx.drawImage(img, dx, dy, dw, dh);
 
-      // Soft white veil: keeps upper subject crisp, smoothly fades lower text area to bright white
-      const veil = ctx.createLinearGradient(0, cy, 0, cy + ch);
+      const alpha = state.fadeHeight / 100;
       if (state.layout === 'bottom') {
-        const startFade = Math.max(0.18, 1 - (state.fadeHeight / 100));
-        const midFade = Math.min(0.92, startFade + 0.22);
-        veil.addColorStop(0.0, 'rgba(255, 255, 255, 0.18)');
-        veil.addColorStop(0.18, 'rgba(255, 255, 255, 0.0)');
-        veil.addColorStop(startFade, 'rgba(255, 255, 255, 0.0)');
-        veil.addColorStop(midFade, 'rgba(255, 255, 255, 0.68)');
-        veil.addColorStop(0.88, 'rgba(255, 255, 255, 0.92)');
-        veil.addColorStop(1.0, 'rgba(255, 255, 255, 0.96)');
-      } else {
-        // Center text over photo: gentle all-around milk veil so text pops cleanly
-        veil.addColorStop(0.0, 'rgba(255, 255, 255, 0.56)');
-        veil.addColorStop(0.5, 'rgba(255, 255, 255, 0.78)');
-        veil.addColorStop(1.0, 'rgba(255, 255, 255, 0.84)');
+        const veil = ctx.createLinearGradient(0, cy, 0, cy + ch);
+        const topA = Math.min(0.2, alpha * 0.4);
+        const midA = Math.min(0.85, 0.35 + alpha * 0.7);
+        const botA = Math.min(0.96, 0.65 + alpha * 0.45);
+        veil.addColorStop(0.0, `rgba(255, 255, 255, ${topA})`);
+        veil.addColorStop(0.22, 'rgba(255, 255, 255, 0)');
+        veil.addColorStop(0.48, 'rgba(255, 255, 255, 0)');
+        veil.addColorStop(0.72, `rgba(255, 255, 255, ${midA})`);
+        veil.addColorStop(1.0, `rgba(255, 255, 255, ${botA})`);
+        ctx.fillStyle = veil;
+        ctx.fillRect(cx, cy, cw, ch);
+      } else if (alpha > 0) {
+        // Sheer soft white veil so the photo stays crisp & vivid while center text pops via white halo
+        const veil = ctx.createRadialGradient(540, 505, 40, 540, 505, 580);
+        veil.addColorStop(0.0, `rgba(255, 255, 255, ${(alpha * 1.15).toFixed(3)})`);
+        veil.addColorStop(0.6, `rgba(255, 255, 255, ${(alpha * 0.65).toFixed(3)})`);
+        veil.addColorStop(1.0, `rgba(255, 255, 255, ${(alpha * 0.25).toFixed(3)})`);
+        ctx.fillStyle = veil;
+        ctx.fillRect(cx, cy, cw, ch);
       }
-      ctx.fillStyle = veil;
-      ctx.fillRect(cx, cy, cw, ch);
     }
 
     ctx.restore();
 
-    // Crisp 1.5px white card border
     roundRectPath(ctx, cx, cy, cw, ch, cr);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 4. Eyebrow + tapered orange hairline
     if (state.eyebrow.trim()) {
       drawTrackedText(
         state.eyebrow.trim().toUpperCase(),
@@ -772,76 +1339,37 @@
       ctx.fillRect(465, 166, 150, 2);
     }
 
-    // 5. Main Title + Subtitle
     const lines = state.title.split('\n').filter(l => l.trim().length > 0);
     const hasSub = state.subtitle.trim().length > 0;
     const lineH = state.fontSize * 1.25;
 
     if (state.layout === 'bottom' && hasPhoto) {
-      // Bottom-aligned text block (leaves upper 55%+ clear for photo subject)
       const subY = 876;
       const lastLineY = hasSub ? 802 : 842;
       const firstLineY = lastLineY - (lines.length - 1) * lineH;
 
       lines.forEach((line, idx) => {
-        drawTrackedRichLine(
-          line,
-          540,
-          firstLineY + idx * lineH,
-          state.fontSize,
-          700,
-          '#1E1916',
-          '#FF6E0E',
-          true
-        );
+        drawTrackedRichLine(line, 540, firstLineY + idx * lineH, state.fontSize, 700, '#1E1916', '#FF6E0E', true);
       });
 
       if (hasSub) {
-        drawTrackedText(
-          state.subtitle.trim(),
-          540,
-          subY,
-          '500 24px "WantedSansStudio", -apple-system, sans-serif',
-          '#54473E',
-          -0.03,
-          true
-        );
+        drawTrackedText(state.subtitle.trim(), 540, subY, '500 24px "WantedSansStudio", -apple-system, sans-serif', '#54473E', -0.03, true);
       }
     } else {
-      // Centered layout (when no photo or user picks center layout)
       const centerY = hasSub ? 496 : 520;
       const firstLineY = centerY - ((lines.length - 1) * lineH) / 2;
       lines.forEach((line, idx) => {
-        drawTrackedRichLine(
-          line,
-          540,
-          firstLineY + idx * lineH,
-          state.fontSize,
-          700,
-          '#1E1916',
-          '#FF6E0E',
-          hasPhoto
-        );
+        drawTrackedRichLine(line, 540, firstLineY + idx * lineH, state.fontSize, 700, '#1E1916', '#FF6E0E', hasPhoto);
       });
 
       if (hasSub) {
-        drawTrackedText(
-          state.subtitle.trim(),
-          540,
-          828,
-          '500 24px "WantedSansStudio", -apple-system, sans-serif',
-          '#6B5F57',
-          -0.03,
-          hasPhoto
-        );
+        drawTrackedText(state.subtitle.trim(), 540, 828, '500 24px "WantedSansStudio", -apple-system, sans-serif', '#6B5F57', -0.03, hasPhoto);
       }
     }
 
-    // 6. Official maypure+ logo & slim 고덕점 footer
     drawFooterLogo();
   }
 
-  // Helper to load image File or Blob
   function loadPhotoFile(file, label) {
     if (!file || !file.type.startsWith('image/')) return;
     const reader = new FileReader();
@@ -862,7 +1390,216 @@
     reader.readAsDataURL(file);
   }
 
-  // Mode buttons
+  // =========================================================================
+  // AI Photo Generator (Built-in Korean Derm Prompt Engine + Pollinations/Gemini)
+  // =========================================================================
+  const PHOTO_PROMPTS = [
+    {
+      match: /쥐젖|연성섬유종|사마귀|편평사마귀|돌기|목/,
+      subject: 'close-up editorial dermatology photograph of a Korean woman graceful side neck and collarbone in soft warm sunlit beige lighting, showing two tiny natural subtle skin-colored skin tags clearly visible on the upper-middle neck, clean minimal pale cream background, key focus in the upper half of frame'
+    },
+    {
+      match: /눈가|잔주름|주름|다크서클|눈밑|아이/,
+      subject: 'close-up luxury Korean dermatology editorial beauty portrait of a Korean woman gently touching her outer eye corner with one fingertip, natural glowing skin around the eyes positioned in the upper half of the frame, soft warm apricot sunlight'
+    },
+    {
+      match: /리쥬란|스킨부스터|물광|속건조|건조|장벽|보습|수부지|당김/,
+      subject: 'close-up luxury Korean skincare editorial photograph of a Korean woman luminous dewy hydrated cheek and soft profile with healthy glass skin glow, warm golden cream studio light, face positioned in the upper half of the frame'
+    },
+    {
+      match: /슈링크|울쎄라|인모드|써마지|올리지오|리프팅|탄력|턱선|윤곽|이중턱/,
+      subject: 'close-up luxury Korean dermatology editorial portrait of a Korean woman defined graceful jawline and lifted cheek contour gently framed by her fingertips, warm sunlit cream aesthetic, face positioned in the upper half of frame'
+    },
+    {
+      match: /기미|주근깨|잡티|색소|토닝|미백|반점/,
+      subject: 'close-up clean Korean dermatology editorial beauty photograph of a Korean woman sunlit upper cheek showing clear bright translucent skin tone, soft warm sunlight, focus in the upper half of the frame'
+    },
+    {
+      match: /모공|피지|블랙헤드|흉터|피부결/,
+      subject: 'macro luxury Korean skincare editorial photograph of a Korean woman smooth refined cheek and nose bridge skin texture in soft warm studio lighting, upper half focal composition'
+    },
+    {
+      match: /여드름|트러블|좁쌀|모낭염|홍조|예민/,
+      subject: 'calm clean Korean dermatology editorial beauty photograph of a Korean woman soothing her sensitive cheek skin gently with fingertips, soft warm natural daylight, clean minimal cream tone, upper half composition'
+    },
+    {
+      match: /보톡스|필러|입술|쁘띠/,
+      subject: 'luxury Korean aesthetic clinic editorial close-up of a Korean woman soft natural facial contour and plump hydrated lips in warm apricot-cream daylight, composed in the upper half of the frame'
+    },
+    {
+      match: /제모|겨드랑이|인그로운/,
+      subject: 'clean luxury Korean dermatology editorial beauty photograph of smooth silky glowing shoulder and arm skin in warm sunlit cream studio lighting, minimal aesthetic, focus in the upper half'
+    },
+    {
+      match: /이벤트|혜택|휴진|공지|오시는|원내|병원/,
+      subject: 'serene luxury Korean dermatology clinic interior lounge with warm travertine stone, soft cream curves, subtle warm apricot sunlight streaming through sheer curtains, architectural editorial photography, upper half focus'
+    }
+  ];
+
+  function buildPhotoPrompt(rawText) {
+    const t = (rawText || '').trim();
+    const hit = PHOTO_PROMPTS.find(p => p.match.test(t));
+    const core = hit
+      ? hit.subject
+      : `luxury Korean dermatology clinic editorial beauty photograph representing "${t}", Korean woman with natural healthy glowing skin, soft warm sunlit apricot-cream studio lighting, subject positioned in the upper half of the frame`;
+    return `${core}, clean soft lower area for typography, high-end Korean beauty magazine photography, 85mm lens, photorealistic, ultra clean, no text, no letters, no watermark`;
+  }
+
+  function applyLoadedImage(img, label) {
+    state.photo = img;
+    document.getElementById('photoName').textContent = label;
+    document.getElementById('clearPhotoBtn').style.display = 'inline-block';
+    const sliders = document.getElementById('photoSliders');
+    sliders.style.opacity = '1';
+    sliders.style.pointerEvents = 'auto';
+    render();
+  }
+
+  async function generatePhotoWithGemini(prompt, apiKey) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ['IMAGE'] }
+      })
+    });
+    if (!res.ok) throw new Error('Gemini Image API error ' + res.status);
+    const data = await res.json();
+    const parts = data.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find(p => p.inlineData?.data);
+    if (!imgPart) throw new Error('No image returned');
+    const mime = imgPart.inlineData.mimeType || 'image/png';
+    return `data:${mime};base64,${imgPart.inlineData.data}`;
+  }
+
+  async function runAiPhotoGenerate() {
+    const input = document.getElementById('aiPhotoInput');
+    const topic = input.value.trim() || document.getElementById('aiTopicInput').value.trim() || '눈가 잔주름';
+    input.value = topic;
+
+    const btn = document.getElementById('aiPhotoBtn');
+    const status = document.getElementById('aiPhotoStatus');
+    const prompt = buildPhotoPrompt(topic);
+    const apiKey = document.getElementById('geminiKeyInput').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = '생성 중...';
+    status.classList.add('show');
+    status.textContent = apiKey
+      ? 'Gemini AI가 피부과 에디토리얼 사진을 생성하고 있습니다...'
+      : 'AI가 피부과 에디토리얼 사진을 생성하고 있습니다... (약 5~12초)';
+
+    try {
+      let srcUrl = null;
+
+      if (apiKey) {
+        try {
+          srcUrl = await generatePhotoWithGemini(prompt, apiKey);
+        } catch (err) {
+          status.textContent = '기본 무료 AI 이미지 엔진으로 전환해 생성 중...';
+        }
+      }
+
+      if (!srcUrl) {
+        const seed = Math.floor(Math.random() * 999999);
+        const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&model=flux&nologo=true&seed=${seed}`;
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const blob = await resp.blob();
+          srcUrl = URL.createObjectURL(blob);
+        } catch (fetchErr) {
+          srcUrl = url;
+        }
+      }
+
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          applyLoadedImage(img, `AI 생성 사진: ${topic}`);
+          resolve();
+        };
+        img.onerror = () => reject(new Error('Image load failed'));
+        img.src = srcUrl;
+      });
+
+      showToast('AI 사진이 썸네일에 적용되었습니다!');
+    } catch (err) {
+      showToast('사진 생성이 지연되고 있습니다. 다시 누르거나 스튜디오 샘플을 이용해 보세요.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ AI 사진 생성';
+      status.classList.remove('show');
+    }
+  }
+
+  const SAMPLE_PHOTOS = {
+    skintag: { path: './samples/skintag.jpg', label: '스튜디오 샘플: 쥐젖 목 피부', posY: 38 },
+    eyecare: { path: './samples/eyecare.jpg', label: '스튜디오 샘플: 눈가 관리', posY: 0 },
+    hydration: { path: './samples/hydration.jpg', label: '스튜디오 샘플: 속건조·물광', posY: 20 }
+  };
+
+  function loadSamplePhoto(key) {
+    const info = SAMPLE_PHOTOS[key];
+    if (!info) return;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      state.photoPosY = info.posY;
+      document.getElementById('photoPosY').value = info.posY;
+      document.getElementById('posYLabel').textContent = info.posY + '%';
+      applyLoadedImage(img, info.label);
+      showToast('스튜디오 샘플 사진이 적용되었습니다');
+    };
+    img.src = info.path;
+  }
+
+  // AI Recommender bindings
+  document.getElementById('aiGenBtn').addEventListener('click', () => {
+    const v = document.getElementById('aiTopicInput').value.trim();
+    if (v) document.getElementById('aiPhotoInput').value = v;
+    runAiRecommend(false);
+  });
+  document.getElementById('aiMoreBtn').addEventListener('click', () => runAiRecommend(true));
+  document.getElementById('aiTopicInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const v = e.target.value.trim();
+      if (v) document.getElementById('aiPhotoInput').value = v;
+      runAiRecommend(false);
+    }
+  });
+
+  document.getElementById('aiPhotoBtn').addEventListener('click', runAiPhotoGenerate);
+  document.getElementById('aiPhotoInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); runAiPhotoGenerate(); }
+  });
+
+  document.querySelectorAll('.sample-chip').forEach(chip => {
+    chip.addEventListener('click', () => loadSamplePhoto(chip.dataset.sample));
+  });
+
+  document.querySelectorAll('.preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.getElementById('aiTopicInput').value = chip.dataset.topic;
+      document.getElementById('aiPhotoInput').value = chip.dataset.topic;
+      runAiRecommend(false);
+    });
+  });
+
+  // Optional Gemini key persistence
+  const savedKey = localStorage.getItem('maypure_gemini_key') || '';
+  document.getElementById('geminiKeyInput').value = savedKey;
+  document.getElementById('geminiKeyInput').addEventListener('input', e => {
+    localStorage.setItem('maypure_gemini_key', e.target.value.trim());
+  });
+  document.getElementById('apiToggleBtn').addEventListener('click', () => {
+    document.getElementById('apiPanel').classList.toggle('open');
+  });
+
+  // Layout, text, sliders
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -872,24 +1609,6 @@
     });
   });
 
-  // Presets
-  document.querySelectorAll('.preset-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const p = PRESETS[chip.dataset.preset];
-      state.eyebrow = p.eyebrow;
-      state.title = p.title;
-      state.subtitle = p.subtitle;
-      state.fontSize = p.fontSize;
-      document.getElementById('eyebrow').value = p.eyebrow;
-      document.getElementById('title').value = p.title;
-      document.getElementById('subtitle').value = p.subtitle;
-      document.getElementById('fontSize').value = p.fontSize;
-      document.getElementById('sizeLabel').textContent = p.fontSize + 'px';
-      render();
-    });
-  });
-
-  // Text & slider inputs
   document.getElementById('eyebrow').addEventListener('input', e => { state.eyebrow = e.target.value; render(); });
   document.getElementById('title').addEventListener('input', e => { state.title = e.target.value; render(); });
   document.getElementById('subtitle').addEventListener('input', e => { state.subtitle = e.target.value; render(); });
@@ -918,7 +1637,6 @@
     render();
   });
 
-  // File input & clear
   document.getElementById('photoInput').addEventListener('change', e => {
     if (e.target.files[0]) loadPhotoFile(e.target.files[0]);
   });
@@ -934,7 +1652,6 @@
     render();
   });
 
-  // Drag & drop on dropzone and canvas
   ['dropzone', 'canvasFrame'].forEach(id => {
     const el = document.getElementById(id);
     el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
@@ -946,7 +1663,6 @@
     });
   });
 
-  // Clipboard paste (Cmd+V / Ctrl+V) for images
   window.addEventListener('paste', e => {
     const items = e.clipboardData?.items;
     if (!items) return;
@@ -958,7 +1674,6 @@
     }
   });
 
-  // Download PNG
   document.getElementById('downloadBtn').addEventListener('click', () => {
     const cleanName = state.title.replace(/[*]/g, '').replace(/\s+/g, '_').slice(0, 26) || 'thumbnail';
     const link = document.createElement('a');
@@ -968,7 +1683,6 @@
     showToast('1080×1080 고해상도 PNG로 저장되었습니다');
   });
 
-  // Copy image to clipboard
   document.getElementById('copyBtn').addEventListener('click', () => {
     canvas.toBlob(async blob => {
       try {
@@ -979,6 +1693,10 @@
       }
     }, 'image/png');
   });
+
+  // Initial load: populate default AI recommendations so the panel looks alive right away
+  document.getElementById('aiTopicInput').value = '눈가 잔주름';
+  renderSuggestions(buildLocalSuggestions('눈가 잔주름', 0), '피부과 맞춤 AI 추천 · 클릭 시 바로 적용');
 
   logoImg.onload = () => render();
   document.fonts.ready.then(() => render());
