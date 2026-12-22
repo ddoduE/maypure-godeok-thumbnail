@@ -329,6 +329,102 @@
     background: #FFFFFF;
   }
 
+  .app-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #F4ECE4;
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .app-tab {
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #7D7066;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .app-tab.active {
+    background: #FFFFFF;
+    color: #FF6E0E;
+    box-shadow: 0 3px 10px rgba(36, 26, 18, 0.06);
+  }
+
+  .frame-queue {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px;
+  }
+
+  .queue-item {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #EAE1D7;
+    cursor: pointer;
+    background: #FFFFFF;
+  }
+
+  .queue-item.active {
+    border-color: #FF6E0E;
+  }
+
+  .queue-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .queue-del {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(36, 31, 28, 0.72);
+    color: #FFFFFF;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .batch-btn {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #FF6E0E;
+    border-radius: 12px;
+    background: #FFF6EE;
+    color: #FF6E0E;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    transition: all 0.12s ease;
+  }
+
+  .batch-btn:hover {
+    background: #FF6E0E;
+    color: #FFFFFF;
+  }
+
   .ratio-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -727,6 +823,12 @@
     <!-- Controls -->
     <section class="panel">
 
+      <!-- Top Studio Mode Tabs -->
+      <div class="app-tabs">
+        <button type="button" class="app-tab active" data-appmode="thumbnail">1. 썸네일 제작</button>
+        <button type="button" class="app-tab" data-appmode="frame">2. 본문 사진 틀 씌우기</button>
+      </div>
+
       <!-- Aspect Ratio Selector -->
       <div class="field">
         <label>채널별 비율 선택 <span class="hint">블로그 · 인스타그램</span></label>
@@ -745,6 +847,66 @@
           </button>
         </div>
       </div>
+
+      <!-- =============================================================== -->
+      <!-- MODE 2: BLOG BODY PHOTO FRAME CONTROLS                          -->
+      <!-- =============================================================== -->
+      <div id="frameControls" style="display:none; flex-direction:column; gap:16px;">
+        <div class="field">
+          <div class="photo-actions">
+            <label style="margin:0;">본문 사진 넣기 <span class="hint" style="margin-left:6px;">여러 장 동시 선택 가능 · Cmd+V</span></label>
+            <button type="button" class="clear-photo-btn" id="clearFrameQueueBtn" style="display:none;">전체 비우기</button>
+          </div>
+          <label class="photo-dropzone" id="frameDropzone">
+            <input type="file" id="framePhotoInput" accept="image/*" multiple style="display: none;" />
+            <strong id="framePhotoName">본문 사진·일러스트 클릭 또는 여러 장 드래그</strong>
+            <small>올리면 자동으로 메이퓨어 고덕점 오렌지 틀 + 로고가 씌워집니다</small>
+          </label>
+          <div class="frame-queue" id="frameQueue" style="display:none;"></div>
+        </div>
+
+        <div class="field">
+          <label>사진 맞춤 방식</label>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-fit="contain">전체 보이기 (도표·일러스트)</button>
+            <button type="button" class="mode-btn" data-fit="cover">카드 꽉 채우기 (일반 사진)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>틀 배경 스타일</label>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-framestyle="aura">오렌지 오라 (통일 컨셉)</button>
+            <button type="button" class="mode-btn" data-framestyle="solid">소프트 살구 단색</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>하단 지점명 표기</label>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-branchlabel="고덕점">고덕점 (심플)</button>
+            <button type="button" class="mode-btn" data-branchlabel="메이퓨어피부과의원 고덕점">메이퓨어피부과의원 고덕점</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid" id="frameSliders" style="opacity:0.45; pointer-events:none;">
+          <div class="slider-item">
+            <label>사진 상하 위치 <span class="hint" id="framePosYLabel">50%</span></label>
+            <input type="range" id="framePosY" min="0" max="100" value="50" />
+          </div>
+          <div class="slider-item">
+            <label>사진 확대 <span class="hint" id="frameZoomLabel">100%</span></label>
+            <input type="range" id="frameZoom" min="80" max="160" value="100" />
+          </div>
+        </div>
+
+        <button type="button" class="batch-btn" id="batchDownloadBtn">전체 사진 한꺼번에 저장 (0장)</button>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- MODE 1: THUMBNAIL CONTROLS                                      -->
+      <!-- =============================================================== -->
+      <div id="thumbnailControls" style="display:flex; flex-direction:column; gap:18px;">
 
       <!-- AI Copy Recommender -->
       <div class="ai-box">
@@ -862,6 +1024,8 @@
         <input type="range" id="fontSize" min="50" max="86" value="68" />
       </div>
 
+      </div><!-- /thumbnailControls -->
+
       <div class="btn-row">
         <button type="button" class="download-btn" id="downloadBtn">고해상도 PNG 저장 (1080×1080)</button>
         <button type="button" class="copy-btn" id="copyBtn" title="이미지를 클립보드에 복사해 블로그에 바로 붙여넣기">복사</button>
@@ -898,6 +1062,7 @@
   };
 
   const state = {
+    appMode: 'thumbnail', // 'thumbnail' | 'frame'
     ratio: 'blog',
     layout: 'center',
     eyebrow: 'ANTI-AGING',
@@ -907,7 +1072,15 @@
     photo: null,
     photoPosY: 20,
     photoZoom: 100,
-    fadeHeight: 15
+    fadeHeight: 15,
+    // Body photo frame mode state
+    framePhotos: [],      // [{ img, name, src }]
+    frameIndex: 0,
+    frameFit: 'contain',  // 'contain' | 'cover'
+    frameStyle: 'aura',   // 'aura' | 'solid'
+    frameBranch: '고덕점',
+    framePosY: 50,
+    frameZoom: 100
   };
 
   // =========================================================================
@@ -1321,13 +1494,89 @@ JSON 형식:
     }
   }
 
-  function drawFooterLogo(W, H) {
-    const logoY = H - 92;
+  function drawFooterLogo(W, H, branchText = '고덕점', isFrameMode = false) {
+    const logoY = isFrameMode ? H - 102 : H - 92;
     if (logoImg.complete && logoImg.naturalWidth > 0) {
-      const w = 146, h = 28;
+      const w = isFrameMode ? 172 : 146;
+      const h = isFrameMode ? 33 : 28;
       ctx.drawImage(logoImg, W / 2 - w / 2, logoY - h / 2, w, h);
     }
-    drawTrackedText('고덕점', W / 2, H - 58, '400 15.5px "WantedSansStudio", -apple-system, sans-serif', '#7C6E63', -0.03, false);
+    const fontSize = isFrameMode ? 18 : 15.5;
+    const textY = isFrameMode ? H - 56 : H - 58;
+    drawTrackedText(branchText, W / 2, textY, `400 ${fontSize}px "WantedSansStudio", -apple-system, sans-serif`, '#7C6E63', -0.03, false);
+  }
+
+  function renderBodyFrame(W, H) {
+    // 1. Background frame: Unified Orange-Apricot Aura OR Soft Warm Apricot Solid
+    if (state.frameStyle === 'solid') {
+      ctx.fillStyle = '#F7EAE0';
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      drawAuraBackground(W, H);
+    }
+
+    // 2. Large rounded white card (clean generous frame just like reference, with bottom logo area)
+    const padX = 48;
+    const padTop = 48;
+    const bottomSpace = 166;
+    const cx = padX;
+    const cy = padTop;
+    const cw = W - padX * 2;
+    const ch = H - padTop - bottomSpace;
+    const cr = 26;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(186, 98, 28, 0.09)';
+    ctx.shadowBlur = 42;
+    ctx.shadowOffsetY = 16;
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Draw active body photo inside the rounded white card
+    const current = state.framePhotos[state.frameIndex] || null;
+    ctx.save();
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.clip();
+
+    if (current && current.img) {
+      const img = current.img;
+      const zoom = state.frameZoom / 100;
+      if (state.frameFit === 'contain') {
+        const innerPad = 24;
+        const availW = cw - innerPad * 2;
+        const availH = ch - innerPad * 2;
+        const baseScale = Math.min(availW / img.width, availH / img.height);
+        const scale = baseScale * zoom;
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        const dx = cx + (cw - dw) / 2;
+        const dy = cy + (ch - dh) * (state.framePosY / 100);
+        ctx.drawImage(img, dx, dy, dw, dh);
+      } else {
+        const baseScale = Math.max(cw / img.width, ch / img.height);
+        const scale = baseScale * zoom;
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        const dx = cx + (cw - dw) / 2;
+        const dy = cy + (ch - dh) * (state.framePosY / 100);
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+    } else {
+      drawTrackedText('여기에 본문 사진이나 일러스트를 끌어다 놓으세요', W / 2, cy + ch / 2 - 14, '500 26px "WantedSansStudio", -apple-system, sans-serif', '#9A8C82', -0.03, false);
+      drawTrackedText('여러 장을 한꺼번에 올려 일괄 저장할 수 있습니다', W / 2, cy + ch / 2 + 26, '400 20px "WantedSansStudio", -apple-system, sans-serif', '#B8AAA0', -0.03, false);
+    }
+    ctx.restore();
+
+    // Crisp subtle white rim
+    roundRectPath(ctx, cx, cy, cw, ch, cr);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 4. Official maypure+ logo + branch name at bottom
+    drawFooterLogo(W, H, state.frameBranch, true);
   }
 
   function render() {
@@ -1341,6 +1590,12 @@ JSON 형식:
     }
 
     ctx.clearRect(0, 0, W, H);
+
+    if (state.appMode === 'frame') {
+      renderBodyFrame(W, H);
+      return;
+    }
+
     drawAuraBackground(W, H);
 
     const cx = 80, cy = 80, cw = W - 160, ch = H - 80 - 136, cr = 30;
@@ -1682,6 +1937,174 @@ JSON 형식:
     document.getElementById('apiPanel').classList.toggle('open');
   });
 
+  // Top studio mode tabs (1. 썸네일 제작 / 2. 본문 사진 틀 씌우기)
+  document.querySelectorAll('.app-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.appMode = tab.dataset.appmode;
+      document.getElementById('thumbnailControls').style.display = state.appMode === 'thumbnail' ? 'flex' : 'none';
+      document.getElementById('frameControls').style.display = state.appMode === 'frame' ? 'flex' : 'none';
+      render();
+    });
+  });
+
+  // Body photo frame queue helpers
+  function renderFrameQueueUI() {
+    const qEl = document.getElementById('frameQueue');
+    const clearBtn = document.getElementById('clearFrameQueueBtn');
+    const batchBtn = document.getElementById('batchDownloadBtn');
+    const sliders = document.getElementById('frameSliders');
+    const nameEl = document.getElementById('framePhotoName');
+
+    if (state.framePhotos.length === 0) {
+      qEl.style.display = 'none';
+      qEl.innerHTML = '';
+      clearBtn.style.display = 'none';
+      batchBtn.style.display = 'none';
+      sliders.style.opacity = '0.45';
+      sliders.style.pointerEvents = 'none';
+      nameEl.textContent = '본문 사진·일러스트 클릭 또는 여러 장 드래그';
+      return;
+    }
+
+    qEl.style.display = 'flex';
+    clearBtn.style.display = 'inline-block';
+    sliders.style.opacity = '1';
+    sliders.style.pointerEvents = 'auto';
+    nameEl.textContent = `총 ${state.framePhotos.length}장 선택됨 (클릭해서 추가 가능)`;
+
+    if (state.framePhotos.length >= 2) {
+      batchBtn.style.display = 'block';
+      batchBtn.textContent = `전체 사진 한꺼번에 저장 (${state.framePhotos.length}장)`;
+    } else {
+      batchBtn.style.display = 'none';
+    }
+
+    qEl.innerHTML = '';
+    state.framePhotos.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'queue-item' + (idx === state.frameIndex ? ' active' : '');
+      box.innerHTML = `<img src="${item.src}" alt="" /><button type="button" class="queue-del" title="삭제">×</button>`;
+      box.addEventListener('click', () => {
+        state.frameIndex = idx;
+        renderFrameQueueUI();
+        render();
+      });
+      box.querySelector('.queue-del').addEventListener('click', e => {
+        e.stopPropagation();
+        state.framePhotos.splice(idx, 1);
+        if (state.frameIndex >= state.framePhotos.length) {
+          state.frameIndex = Math.max(0, state.framePhotos.length - 1);
+        }
+        renderFrameQueueUI();
+        render();
+      });
+      qEl.appendChild(box);
+    });
+  }
+
+  function addFramePhotoFiles(fileList) {
+    const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+    if (files.length === 0) return;
+
+    let loaded = 0;
+    const startIdx = state.framePhotos.length;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          state.framePhotos.push({
+            img,
+            name: (file.name || 'photo').replace(/\.[^.]+$/, ''),
+            src: ev.target.result
+          });
+          loaded += 1;
+          if (loaded === files.length) {
+            state.frameIndex = startIdx;
+            renderFrameQueueUI();
+            render();
+            showToast(`${files.length}장의 본문 사진에 틀이 적용되었습니다`);
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('framePhotoInput').addEventListener('change', e => {
+    addFramePhotoFiles(e.target.files);
+    e.target.value = '';
+  });
+
+  document.getElementById('clearFrameQueueBtn').addEventListener('click', () => {
+    state.framePhotos = [];
+    state.frameIndex = 0;
+    renderFrameQueueUI();
+    render();
+  });
+
+  document.querySelectorAll('[data-fit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-fit]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.frameFit = btn.dataset.fit;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-framestyle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-framestyle]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.frameStyle = btn.dataset.framestyle;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-branchlabel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-branchlabel]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.frameBranch = btn.dataset.branchlabel;
+      render();
+    });
+  });
+
+  document.getElementById('framePosY').addEventListener('input', e => {
+    state.framePosY = parseInt(e.target.value, 10);
+    document.getElementById('framePosYLabel').textContent = state.framePosY + '%';
+    render();
+  });
+
+  document.getElementById('frameZoom').addEventListener('input', e => {
+    state.frameZoom = parseInt(e.target.value, 10);
+    document.getElementById('frameZoomLabel').textContent = state.frameZoom + '%';
+    render();
+  });
+
+  document.getElementById('batchDownloadBtn').addEventListener('click', async () => {
+    if (state.framePhotos.length === 0) return;
+    const cfg = RATIOS[state.ratio] || RATIOS.blog;
+    const prevIdx = state.frameIndex;
+    showToast(`${state.framePhotos.length}장 일괄 저장을 시작합니다...`);
+    for (let i = 0; i < state.framePhotos.length; i++) {
+      state.frameIndex = i;
+      render();
+      const item = state.framePhotos[i];
+      const link = document.createElement('a');
+      link.download = `maypure_godeok_frame_${String(i + 1).padStart(2, '0')}_${item.name.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      await new Promise(r => setTimeout(r, 280));
+    }
+    state.frameIndex = prevIdx;
+    render();
+    showToast(`${state.framePhotos.length}장 모두 저장 완료!`);
+  });
+
   // Aspect ratio selector
   document.querySelectorAll('.ratio-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1699,9 +2122,9 @@ JSON 형식:
   });
 
   // Layout, text, sliders
-  document.querySelectorAll('.mode-btn').forEach(btn => {
+  document.querySelectorAll('[data-layout]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-layout]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.layout = btn.dataset.layout;
       render();
@@ -1751,14 +2174,19 @@ JSON 형식:
     render();
   });
 
-  ['dropzone', 'canvasFrame'].forEach(id => {
+  ['dropzone', 'frameDropzone', 'canvasFrame'].forEach(id => {
     const el = document.getElementById(id);
+    if (!el) return;
     el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
     el.addEventListener('dragleave', () => el.classList.remove('dragover'));
     el.addEventListener('drop', e => {
       e.preventDefault();
       el.classList.remove('dragover');
-      if (e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
+      if (state.appMode === 'frame' || id === 'frameDropzone') {
+        addFramePhotoFiles(e.dataTransfer.files);
+      } else if (e.dataTransfer.files[0]) {
+        loadPhotoFile(e.dataTransfer.files[0]);
+      }
     });
   });
 
@@ -1767,7 +2195,12 @@ JSON 형식:
     if (!items) return;
     for (const item of items) {
       if (item.type.startsWith('image/')) {
-        loadPhotoFile(item.getAsFile(), '클립보드 붙여넣기 사진');
+        const f = item.getAsFile();
+        if (state.appMode === 'frame') {
+          addFramePhotoFiles([f]);
+        } else {
+          loadPhotoFile(f, '클립보드 붙여넣기 사진');
+        }
         break;
       }
     }
@@ -1775,9 +2208,15 @@ JSON 형식:
 
   document.getElementById('downloadBtn').addEventListener('click', () => {
     const cfg = RATIOS[state.ratio] || RATIOS.blog;
-    const cleanName = state.title.replace(/[*]/g, '').replace(/\s+/g, '_').slice(0, 26) || 'thumbnail';
     const link = document.createElement('a');
-    link.download = `maypure_godeok_${cfg.tag}_${cleanName}.png`;
+    if (state.appMode === 'frame') {
+      const cur = state.framePhotos[state.frameIndex];
+      const baseName = cur ? cur.name.slice(0, 24) : 'body_photo';
+      link.download = `maypure_godeok_frame_${cfg.tag}_${baseName}.png`;
+    } else {
+      const cleanName = state.title.replace(/[*]/g, '').replace(/\s+/g, '_').slice(0, 26) || 'thumbnail';
+      link.download = `maypure_godeok_${cfg.tag}_${cleanName}.png`;
+    }
     link.href = canvas.toDataURL('image/png');
     link.click();
     showToast(`${cfg.w}×${cfg.h} 고해상도 PNG로 저장되었습니다`);
